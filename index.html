@@ -526,6 +526,7 @@ function sendToGHL(name, email, symptoms, custom, r){
     oracleCardUrl: cardUrl(r),
     oracleTheme: p.theme,
     oracleQuestion: p.q,
+    alchemizingMessage: al.from && al.to ? 'Alchemizing ' + al.from + ' into ' + al.to : '',
     oracleFrom: al.from || '',
     oracleInto: al.to || '',
     selectedSymptoms: symptoms.join(', '),
