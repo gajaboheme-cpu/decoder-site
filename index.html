@@ -3,1215 +3,464 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaja Bohème | Body Decoder</title>
-
-<!-- PWA Meta Tags -->
-<meta name="theme-color" content="#06100a">
+<title>Vortex Body Decoder | Gaja Bohème</title>
+<meta name="theme-color" content="#2F4A38">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Body Decoder">
 <meta name="application-name" content="Body Decoder">
-<meta name="description" content="What is your body trying to tell you? Decode your symptoms through the Vortex Compass.">
-
-<!-- PWA Icons -->
+<meta name="description" content="Pick what your body is saying. Get a short reading and see where your compass points.">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #06100a;
-    --emerald: #1E5C2A;
-    --emerald-light: #2a7a38;
-    --emerald-glow: #3aad50;
-    --gold: #C9A84C;
-    --gold-light: #e0bf6e;
-    --gold-dim: #8a7035;
-    --text: #e8e0d0;
-    --text-muted: #9e9688;
-    --border: rgba(201,168,76,0.18);
-    --border-hover: rgba(201,168,76,0.45);
-    --radius: 12px;
-    --font-display: 'Cormorant Garamond', Georgia, serif;
-    --font-body: 'Jost', sans-serif;
+:root{
+  --ivory:#F5F1EA; --paper:#FBF8F2; --charcoal:#3A332F; --ink-soft:#6A5F58;
+  --oxblood:#601010; --oxblood-dark:#4A0C0C; --ivy:#2F4A38; --ivy-deep:#243B2D;
+  --gold:#BB9E51; --gold-text:#8A6F2E; --sand:#D9C7A1; --line:rgba(58,51,47,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--charcoal);font-family:'Jost',Arial,sans-serif;font-weight:400;font-size:17px;line-height:1.65;min-height:100vh;
+  background-image:radial-gradient(rgba(58,51,47,.035) 1px,transparent 1px);background-size:3px 3px}
+h1,h2,h3{font-family:'IM Fell English','Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1.15;color:var(--charcoal)}
+.band{background:var(--ivy);padding:18px 20px;text-align:center}
+.band img{height:44px;width:auto;display:inline-block}
+.band .wm{display:none;font-family:'Cormorant Garamond',serif;color:var(--ivory);letter-spacing:.18em;text-transform:uppercase;font-size:15px}
+.band.nologo img{display:none}.band.nologo .wm{display:inline}
+.wrap{max-width:640px;margin:0 auto;padding:44px 22px 70px}
+.screen{display:none}.screen.active{display:block;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-weight:500;margin-bottom:14px}
+h1.hero{font-size:clamp(34px,8vw,50px);margin-bottom:16px}
+h1.hero em{color:var(--oxblood)}
+.lede{font-size:18px;color:var(--ink-soft);max-width:34em;margin-bottom:34px}
+.label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--charcoal);margin-bottom:12px;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px}
+.tag{font:400 15px 'Jost',sans-serif;color:var(--charcoal);background:transparent;border:1px solid var(--line);padding:9px 15px;border-radius:2px;cursor:pointer;transition:all .2s ease;min-height:44px}
+.tag:hover{border-color:var(--ivy)}
+.tag.selected{background:var(--ivy);border-color:var(--ivy);color:var(--ivory)}
+.tag:focus-visible,.btn:focus-visible,.link:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+textarea,input[type=text],input[type=email]{width:100%;font:400 17px 'Jost',sans-serif;color:var(--charcoal);background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:14px 15px}
+textarea{min-height:120px;resize:vertical;margin-bottom:26px}
+textarea::placeholder,input::placeholder{color:#8d8179}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:14px;color:var(--ink-soft);margin-bottom:6px}
+.btn{display:inline-block;font:500 16px 'Jost',sans-serif;letter-spacing:.04em;text-decoration:none;text-align:center;cursor:pointer;border-radius:2px;padding:16px 30px;min-height:50px;transition:background .2s ease}
+.btn-primary{background:var(--oxblood);color:var(--ivory);border:1px solid var(--oxblood);width:100%}
+.btn-primary:hover{background:var(--oxblood-dark)}
+.btn-quiet{background:transparent;color:var(--ivy);border:1px solid var(--ivy)}
+.btn-quiet:hover{background:rgba(47,74,56,.07)}
+.link{background:none;border:none;color:var(--ink-soft);font:400 15px 'Jost',sans-serif;text-decoration:underline;cursor:pointer;padding:12px 8px}
+.err{display:none;color:var(--oxblood);font-size:15px;margin-bottom:14px}.err.on{display:block}
+.fine{font-size:14px;color:var(--ink-soft);margin:6px 0 22px}
+.back{margin-top:10px;text-align:center}
+.loading{text-align:center;padding:90px 0}
+.loading .dot{width:54px;height:54px;border:1px solid var(--gold);border-radius:50%;margin:0 auto 30px;position:relative;animation:breathe 3s ease-in-out infinite}
+.loading .dot:after{content:'';position:absolute;inset:18px;background:var(--gold);border-radius:50%;opacity:.8}
+@keyframes breathe{0%,100%{transform:scale(.88);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+.loading p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;color:var(--ink-soft);transition:opacity .3s}
 
-    /* Element colors */
-    --air-color: #a8c4d4;
-    --fire-color: #d4724a;
-    --water-color: #4a8fa8;
-    --earth-color: #8a6a3a;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    background: var(--bg); color: var(--text);
-    font-family: var(--font-body); font-size: 16px;
-    line-height: 1.65; min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-  body::before {
-    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    opacity: 0.4;
-  }
-  body::after {
-    content: ''; position: fixed;
-    top: -30vh; left: 50%; transform: translateX(-50%);
-    width: 80vw; height: 60vh;
-    background: radial-gradient(ellipse, rgba(30,92,42,0.18) 0%, transparent 70%);
-    pointer-events: none; z-index: 0;
-  }
-  .wrapper {
-    position: relative; z-index: 1;
-    max-width: 720px; margin: 0 auto;
-    padding: 0 20px 60px; min-height: 100vh;
-    display: flex; flex-direction: column;
-  }
+/* RESULTS */
+.r-head{margin-bottom:26px}
+.r-head h1{font-size:clamp(32px,7.4vw,46px);margin-bottom:8px}
+.r-head h1 em{color:var(--oxblood);font-style:normal}
+.r-head .beside{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--ink-soft)}
+.panel{background:var(--ivy);padding:26px 14px 22px;margin:0 -22px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.panel .gbw{background:none}
+.panel .gbw .lbl{font-size:34px;dominant-baseline:central}
+.why{font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:var(--ivory);text-align:center;max-width:30em;margin:18px auto 0;padding:0 8px}
+.alch{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold);padding:22px 22px 24px;margin-top:34px}
+.alch .k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-weight:500}
+.alch .theme{font-family:'IM Fell English',serif;font-size:28px;margin:6px 0 4px}
+.alch .q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--oxblood)}
+.pattern{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(25px,5.4vw,31px);line-height:1.3;color:var(--charcoal);margin:44px 0 6px}
+.block{margin-top:30px}
+.block h2{font-size:25px;margin-bottom:8px}
+.block p{max-width:38em}
+.try{background:var(--paper);border-left:3px solid var(--ivy);padding:22px 22px 8px;margin-top:38px}
+.try h2{font-size:25px;margin-bottom:4px}
+.try .sub{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-weight:500;margin-bottom:8px}
+.try ol{list-style:none;counter-reset:s;margin-top:10px}
+.try li{counter-increment:s;position:relative;padding:0 0 16px 38px}
+.try li:before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;font:500 14px/24px 'Jost',sans-serif;text-align:center;color:var(--gold-text)}
+.snap{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--ink-soft);margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.next{margin-top:34px;text-align:center}
+.next .bridge{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.35;margin-bottom:20px}
+.next .btn-primary{max-width:360px}
+.noprintflow{}.flow{font-size:16px;color:var(--ink-soft);margin-top:16px}.flow a{color:var(--oxblood);text-decoration:underline;text-underline-offset:3px}
+.after{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.foot{margin-top:46px;text-align:center;font-size:13px;color:var(--ink-soft)}
+.print-only{display:none}
 
-  /* ── HEADER ── */
-  .header {
-    text-align: center; padding: 36px 0 32px;
-    border-bottom: 1px solid var(--border); margin-bottom: 48px;
-    position: relative;
-  }
-  .header-eyebrow {
-    font-size: 10px; font-weight: 500; letter-spacing: 0.35em;
-    text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
-  }
-  .header-logo { height: 56px; width: auto; display: block; margin: 0 auto; filter: brightness(1.05); }
+@media (max-width:480px){body{font-size:16px}.wrap{padding-top:34px}}
+@media (prefers-reduced-motion:reduce){.screen.active{animation:none}.loading .dot{animation:none}}
 
-  /* ── SCREENS ── */
-  .screen { display: none; animation: fadeUp 0.6s ease both; }
-  .screen.active { display: block; }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(22px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ── SCREEN 1 HERO ── */
-  .screen1-hero { text-align: center; margin-bottom: 48px; padding: 0 10px; }
-  .screen1-overline {
-    font-size: 10px; font-weight: 500; letter-spacing: 0.3em;
-    text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
-  }
-  .screen1-title {
-    font-family: var(--font-display);
-    font-size: clamp(34px, 6vw, 52px);
-    font-weight: 300; color: var(--text);
-    line-height: 1.15; margin-bottom: 18px;
-  }
-  .screen1-title em { font-style: italic; color: var(--gold); }
-  .screen1-subtitle {
-    font-size: 15px; color: var(--text-muted);
-    line-height: 1.75; max-width: 480px; margin: 0 auto;
-  }
-
-  /* ── ILLUSTRATED DIVIDER ── */
-  .art-divider { display: flex; align-items: center; gap: 16px; margin: 40px 0 28px; }
-  .art-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent); }
-  .art-divider-svg { flex-shrink: 0; opacity: 0.7; }
-
-  /* ── TAGS ── */
-  .tags-label {
-    font-size: 10px; font-weight: 600; letter-spacing: 0.28em;
-    text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
-    display: block; text-align: center;
-  }
-  .tags-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; justify-content: center; }
-  .tag {
-    background: rgba(255,255,255,0.02); border: 1px solid rgba(201,168,76,0.22);
-    border-radius: 50px; padding: 9px 16px;
-    font-family: var(--font-body); font-size: 13px;
-    color: var(--text-muted); cursor: pointer;
-    transition: all 0.2s ease; user-select: none;
-    display: inline-flex; align-items: center; gap: 7px;
-  }
-  .tag-icon { font-size: 14px; line-height: 1; }
-  .tag:hover { border-color: var(--gold); color: var(--text); background: rgba(201,168,76,0.07); transform: translateY(-1px); }
-  .tag.selected { background: rgba(201,168,76,0.13); border-color: var(--gold); color: var(--gold-light); box-shadow: 0 0 14px rgba(201,168,76,0.15); }
-
-  /* ── TEXTAREA ── */
-  .textarea-wrap { margin-bottom: 32px; }
-  .textarea-label {
-    font-size: 10px; font-weight: 600; letter-spacing: 0.25em;
-    text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
-    display: block; text-align: center;
-  }
-  .symptom-textarea {
-    width: 100%; min-height: 120px;
-    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 16px 18px;
-    color: var(--text); font-family: var(--font-display);
-    font-size: 16px; line-height: 1.7; resize: vertical; outline: none;
-    transition: border-color 0.2s;
-  }
-  .symptom-textarea:focus { border-color: rgba(201,168,76,0.5); }
-  .symptom-textarea::placeholder { color: var(--text-muted); font-style: italic; }
-
-  /* ── LEAD CARD ── */
-  .lead-card {
-    background: linear-gradient(160deg, rgba(30,92,42,0.12), rgba(6,16,10,0) 60%);
-    border: 1px solid var(--border); border-radius: 20px;
-    padding: 48px 44px; max-width: 500px; margin: 0 auto;
-    position: relative; overflow: hidden;
-  }
-  .lead-card::before {
-    content: ''; position: absolute; top: -60px; right: -60px;
-    width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(201,168,76,0.07), transparent 70%);
-    pointer-events: none;
-  }
-  .lead-overline { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; text-align: center; }
-  .lead-title { font-family: var(--font-display); font-size: clamp(26px, 4vw, 36px); font-weight: 400; color: var(--gold); line-height: 1.2; margin-bottom: 8px; text-align: center; }
-  .lead-subtitle { font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 32px; line-height: 1.6; }
-  .input-group { margin-bottom: 18px; }
-  .input-label { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 7px; }
-  .form-input {
-    width: 100%; background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border); border-radius: 8px;
-    padding: 13px 16px; color: var(--text);
-    font-family: var(--font-body); font-size: 15px;
-    outline: none; transition: border-color 0.2s;
-  }
-  .form-input:focus { border-color: var(--gold); }
-  .form-input::placeholder { color: var(--text-muted); }
-  .consent-text { font-size: 11px; color: var(--text-muted); line-height: 1.6; margin: 18px 0 26px; text-align: center; }
-
-  /* ── BUTTONS ── */
-  .btn-primary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; background: linear-gradient(135deg, var(--emerald), #165022);
-    border: 1px solid rgba(201,168,76,0.35); border-radius: 50px;
-    padding: 18px 32px; font-family: var(--font-body);
-    font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--gold-light);
-    cursor: pointer; transition: all 0.25s ease;
-    box-shadow: 0 4px 20px rgba(30,92,42,0.25);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(30,92,42,0.5); }
-  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-  .btn-secondary {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 100%; background: transparent;
-    border: 1px solid var(--border-hover); border-radius: 50px;
-    padding: 14px 32px; font-family: var(--font-body);
-    font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--text-muted);
-    cursor: pointer; text-decoration: none; transition: all 0.22s ease; margin-top: 12px;
-  }
-  .btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); }
-
-  /* ── LOADING ── */
-  .loading-state { text-align: center; padding: 80px 20px; }
-  .loading-orb {
-    width: 80px; height: 80px; border-radius: 50%;
-    background: radial-gradient(circle, var(--emerald-light), var(--emerald));
-    margin: 0 auto 32px; animation: pulse 2s ease-in-out infinite;
-    box-shadow: 0 0 40px rgba(30,92,42,0.5);
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 0.85; box-shadow: 0 0 40px rgba(30,92,42,0.4); }
-    50% { transform: scale(1.14); opacity: 1; box-shadow: 0 0 70px rgba(58,173,80,0.7); }
-  }
-  .loading-text { font-family: var(--font-display); font-size: 24px; color: var(--gold); margin-bottom: 10px; transition: opacity 0.3s; }
-  .loading-sub { font-size: 13px; color: var(--text-muted); }
-  .dots { display: inline-flex; gap: 5px; }
-  .dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: dotBounce 1.2s ease-in-out infinite; }
-  .dots span:nth-child(2) { animation-delay: 0.2s; }
-  .dots span:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes dotBounce {
-    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-    40% { transform: scale(1); opacity: 1; }
-  }
-
-  /* ── RESULT HEADER ── */
-  .result-header { text-align: center; margin-bottom: 56px; padding: 0 10px; }
-  .result-greeting { font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-  .result-title { font-family: var(--font-display); font-size: clamp(32px, 5vw, 48px); font-weight: 300; line-height: 1.1; color: var(--text); }
-  .result-title em { font-style: italic; color: var(--gold-light); }
-
-  /* ── DECODE SECTION ── */
-  .decode-section { margin-bottom: 48px; position: relative; }
-  .section-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
-  .section-eyebrow-line { flex: 1; height: 1px; background: rgba(201,168,76,0.2); }
-  .section-eyebrow-text { font-size: 9px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
-  .decode-text { font-family: var(--font-display); font-size: clamp(17px, 2.5vw, 20px); font-weight: 300; line-height: 1.85; color: var(--text); }
-  .decode-text p { margin-bottom: 22px; }
-  .decode-text p:last-child { margin-bottom: 0; }
-
-  /* ── PULL QUOTE ── */
-  .pull-quote {
-    border-left: 3px solid var(--gold); padding: 20px 28px;
-    margin: 32px 0;
-    background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(30,92,42,0.06));
-    border-radius: 0 12px 12px 0; position: relative;
-  }
-  .pull-quote::before {
-    content: '\201C'; font-family: var(--font-display);
-    font-size: 72px; line-height: 0.6; color: var(--gold); opacity: 0.25;
-    position: absolute; top: 20px; left: 16px; pointer-events: none;
-  }
-  .pull-quote p {
-    font-family: var(--font-display); font-size: clamp(19px, 3vw, 23px);
-    font-weight: 400; font-style: italic; line-height: 1.6;
-    color: var(--gold-light); margin: 0; padding-left: 24px;
-  }
-
-  /* ── ILLUSTRATED SECTION DIVIDERS ── */
-  .section-divider { display: flex; align-items: center; gap: 20px; margin: 48px 0; padding: 0 10px; }
-  .section-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25), transparent); }
-  .section-divider-center { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-
-  /* ── COMPASS ── */
-  .compass-section { margin-bottom: 56px; }
-  .compass-wrap { position: relative; width: 280px; height: 280px; margin: 40px auto 32px; }
-  .compass-svg { width: 100%; height: 100%; }
-  .compass-glow-ring {
-    position: absolute; inset: -20px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
-    animation: compassBreath 3s ease-in-out infinite; pointer-events: none;
-  }
-  @keyframes compassBreath {
-    0%, 100% { opacity: 0.5; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.04); }
-  }
-  .compass-glow-ring.active { background: radial-gradient(circle, rgba(201,168,76,0.22) 0%, rgba(30,92,42,0.1) 50%, transparent 70%); animation: compassPulseActive 2s ease-in-out infinite; }
-  @keyframes compassPulseActive {
-    0%, 100% { opacity: 0.7; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.08); }
-  }
-  .compass-direction { position: absolute; font-family: var(--font-display); font-size: 13px; font-weight: 500; color: var(--text-muted); transition: all 0.5s ease; text-align: center; }
-  .compass-direction.active { color: var(--gold-light); text-shadow: 0 0 24px rgba(201,168,76,0.8); }
-  .compass-direction.north { top: -36px; left: 50%; transform: translateX(-50%); }
-  .compass-direction.north.active { transform: translateX(-50%) scale(1.1); }
-  .compass-direction.east { right: -56px; top: 50%; transform: translateY(-50%); }
-  .compass-direction.east.active { transform: translateY(-50%) scale(1.1); }
-  .compass-direction.south { bottom: -36px; left: 50%; transform: translateX(-50%); }
-  .compass-direction.south.active { transform: translateX(-50%) scale(1.1); }
-  .compass-direction.west { left: -56px; top: 50%; transform: translateY(-50%); }
-  .compass-direction.west.active { transform: translateY(-50%) scale(1.1); }
-
-  /* ── ELEMENT BADGE ── */
-  .element-badge {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    margin: 0 auto 8px; padding: 6px 18px;
-    border-radius: 50px; font-size: 10px; font-weight: 600;
-    letter-spacing: 0.25em; text-transform: uppercase;
-    opacity: 0; transform: translateY(8px);
-    transition: all 0.5s ease 0.8s;
-    border: 1px solid currentColor;
-  }
-  .element-badge.visible { opacity: 1; transform: translateY(0); }
-  .element-badge.air { color: var(--air-color); background: rgba(168,196,212,0.08); }
-  .element-badge.fire { color: var(--fire-color); background: rgba(212,114,74,0.08); }
-  .element-badge.water { color: var(--water-color); background: rgba(74,143,168,0.08); }
-  .element-badge.earth { color: var(--earth-color); background: rgba(138,106,58,0.08); }
-
-  .element-glyph { font-size: 16px; }
-
-  .compass-result-label { text-align: center; font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--gold); margin-bottom: 4px; }
-  .compass-result-sub { text-align: center; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--emerald-glow); margin-bottom: 8px; }
-  .compass-element-wrap { display: flex; justify-content: center; margin-bottom: 20px; }
-  .compass-explanation { font-family: var(--font-display); font-size: 18px; font-weight: 300; line-height: 1.8; color: var(--text); text-align: center; max-width: 540px; margin: 0 auto; }
-
-  /* ── MICRO GUIDANCE ── */
-  .micro-wrap { margin-bottom: 48px; }
-  .micro-inner {
-    background: linear-gradient(135deg, rgba(30,92,42,0.12), rgba(201,168,76,0.05));
-    border: 1px solid rgba(201,168,76,0.2); border-radius: 16px; padding: 28px 32px;
-    position: relative; overflow: hidden;
-  }
-  .micro-inner::after { content: '✦'; position: absolute; bottom: 12px; right: 18px; font-size: 32px; color: rgba(201,168,76,0.08); pointer-events: none; }
-  .micro-text { font-family: var(--font-display); font-size: 18px; font-weight: 300; line-height: 1.8; color: var(--text); }
-
-  /* ── OPEN LOOP ── */
-  .open-loop-wrap { text-align: center; margin-bottom: 40px; padding: 0 20px; }
-  .open-loop-text { font-family: var(--font-display); font-size: 20px; font-style: italic; color: var(--text-muted); line-height: 1.7; }
-
-  /* ── CTA ── */
-  .cta-section {
-    background: linear-gradient(160deg, rgba(30,92,42,0.16), rgba(201,168,76,0.07));
-    border: 1px solid rgba(201,168,76,0.22); border-radius: 20px; padding: 44px 36px;
-    text-align: center; position: relative; overflow: hidden;
-  }
-  .cta-section::before {
-    content: ''; position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%);
-    width: 300px; height: 200px;
-    background: radial-gradient(ellipse, rgba(30,92,42,0.2), transparent 70%); pointer-events: none;
-  }
-  .cta-tension-line { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 18px; }
-  .cta-body-text { font-family: var(--font-display); font-size: 20px; font-weight: 400; line-height: 1.7; color: var(--text); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
-  .cta-btn-primary {
-    display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, var(--emerald), #165022);
-    border: 1px solid rgba(201,168,76,0.4); border-radius: 50px;
-    padding: 20px 36px; font-family: var(--font-body);
-    font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--gold-light);
-    text-decoration: none; transition: all 0.25s; width: 100%; margin-bottom: 14px;
-    box-shadow: 0 6px 28px rgba(30,92,42,0.35);
-  }
-  .cta-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(30,92,42,0.55); }
-  .cta-btn-secondary {
-    display: flex; align-items: center; justify-content: center;
-    background: transparent; border: 1px solid var(--border-hover); border-radius: 50px;
-    padding: 14px 32px; font-family: var(--font-body); font-size: 12px; font-weight: 500;
-    letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
-    text-decoration: none; transition: all 0.22s; width: 100%;
-  }
-  .cta-btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); }
-
-  /* ── DOWNLOAD BUTTON ── */
-  .btn-download {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    background: transparent; border: 1px solid rgba(201,168,76,0.4); border-radius: 50px;
-    padding: 15px 32px; font-family: var(--font-body); font-size: 12px; font-weight: 500;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dim);
-    cursor: pointer; transition: all 0.22s ease; width: auto;
-  }
-  .btn-download:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(201,168,76,0.06); }
-  .btn-download svg { opacity: 0.7; transition: opacity 0.2s; }
-  .btn-download:hover svg { opacity: 1; }
-
-  .error-msg { background: rgba(180,60,60,0.12); border: 1px solid rgba(180,60,60,0.3); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #e09090; margin-bottom: 18px; display: none; }
-  .error-msg.visible { display: block; }
-
-  /* ── FOOTER ── */
-  .footer { margin-top: auto; padding-top: 60px; text-align: center; }
-  .footer-divider { width: 100%; height: 1px; background: var(--border); margin: 0 0 24px; }
-  .footer-line { font-size: 11px; letter-spacing: 0.18em; color: var(--text-muted); margin-bottom: 14px; text-transform: uppercase; }
-  .footer-disclaimer { font-size: 11px; font-style: italic; color: rgba(158,150,136,0.5); line-height: 1.7; max-width: 560px; margin: 0 auto; }
-
-  @media (max-width: 520px) {
-    .lead-card { padding: 32px 24px; }
-    .cta-section { padding: 32px 22px; }
-    .compass-direction.east { right: -46px; }
-    .compass-direction.west { left: -46px; }
-    .pull-quote { padding: 16px 20px; }
-    .pull-quote p { padding-left: 16px; }
-  }
+@media print{
+  @page{margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;background-image:none;font-size:11.5pt;line-height:1.55}
+  .band,.screen:not(#screen-3),.after,.flow,.btn-primary,.next .btn,.noprint{display:none!important}
+  #screen-3{display:block!important;animation:none}
+  .wrap{padding:0;max-width:none}
+  .print-only{display:block;margin-bottom:16px;font-size:11pt;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:10px}
+  .print-only strong{color:var(--charcoal);font-family:'Cormorant Garamond',serif;font-size:15pt;display:block;letter-spacing:.1em;text-transform:uppercase}
+  .panel{margin:0;padding:16px 10px;break-inside:avoid}
+  .gbw{max-width:270px}
+  .r-head{margin-bottom:12px}.r-head h1{font-size:26pt}.pattern{margin:22px 0 4px;font-size:19pt}.alch{margin-top:16px;padding:14px 18px}.block{margin-top:16px}.try{margin-top:20px;padding:16px 18px 2px}.why{font-size:14pt;margin-top:10px}.next{margin-top:18px}.print-only{margin-bottom:10px}
+  .alch,.try,.block,.next{break-inside:avoid}
+  .snap{margin-top:22px}
+  .next .bridge{margin-bottom:6px}
+  .print-cta{display:block!important;text-align:center;font-size:12pt;color:var(--oxblood);margin-top:6px}
+}
+.print-cta{display:none}
 </style>
 </head>
 <body>
-<div class="wrapper">
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="header-eyebrow">Gaja Bohème · The Vortex</div>
-    <img src="https://assets.cdn.filesafe.space/Mk6qgk4V5NI1q3R0QLYa/media/69ac4a45618c8d04bf5350d5.png" alt="Gaja Bohème" class="header-logo">
-  </header>
+<header class="band" id="band">
+  <img src="https://assets.cdn.filesafe.space/Mk6qgk4V5NI1q3R0QLYa/media/69ac4a45618c8d04bf5350d5.png" alt="Gaja Bohème" onerror="document.getElementById('band').classList.add('nologo')">
+  <span class="wm">Gaja Bohème</span>
+</header>
 
-  <!-- SCREEN 1: SYMPTOM SELECTION -->
-  <div id="screen-1" class="screen active">
-    <div class="screen1-hero">
-      <p class="screen1-overline">The Vortex Body Decoder</p>
-      <h1 class="screen1-title">What Is Your Body<br><em>Trying to Tell You?</em></h1>
-      <p class="screen1-subtitle">Select what feels true. Add anything else in your own words. Your body already has the answers.</p>
+<main class="wrap">
+
+  <!-- 1: symptoms -->
+  <section id="screen-1" class="screen active">
+    <p class="eyebrow">The Vortex Body Decoder</p>
+    <h1 class="hero">What is your body <em>trying to tell you?</em></h1>
+    <p class="lede">Pick what feels true. Add your own words if you want. You'll get a short reading and see where your compass points.</p>
+
+    <span class="label">What feels true right now</span>
+    <div class="tags" id="tags"></div>
+
+    <span class="label">Anything else, in your own words</span>
+    <textarea id="custom" placeholder="I've been feeling..."></textarea>
+
+    <p class="err" id="e1">Pick at least one, or write a few words.</p>
+    <button class="btn btn-primary" onclick="goToScreen2()">Continue</button>
+  </section>
+
+  <!-- 2: lead -->
+  <section id="screen-2" class="screen">
+    <p class="eyebrow">One last thing</p>
+    <h1 class="hero">Where should we <em>send it?</em></h1>
+    <p class="lede">Your reading shows up on the next screen. You can save it as a PDF from there.</p>
+    <div class="field"><label for="fname">First name</label><input type="text" id="fname" autocomplete="given-name" placeholder="Your first name"></div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="you@email.com"></div>
+    <p class="fine">You'll get your reading and the occasional note from Gaja Bohème. Unsubscribe anytime.</p>
+    <p class="err" id="e2">Add your name and a valid email.</p>
+    <button class="btn btn-primary" onclick="runDecode()">Show me my reading</button>
+    <div class="back"><button class="link" onclick="showScreen(1)">Go back</button></div>
+  </section>
+
+  <!-- loading -->
+  <section id="screen-loading" class="screen">
+    <div class="loading"><div class="dot"></div><p id="ltext">Reading your body...</p></div>
+  </section>
+
+  <!-- 3: results -->
+  <section id="screen-3" class="screen">
+    <div class="print-only" id="print-head"></div>
+
+    <div class="r-head">
+      <p class="eyebrow" id="r-eyebrow"></p>
+      <h1 id="r-title"></h1>
+      <p class="beside" id="r-beside"></p>
     </div>
 
-    <div class="art-divider">
-      <div class="art-divider-line"></div>
-      <svg class="art-divider-svg" width="48" height="24" viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24 2 C18 2 14 8 14 12 C14 16 18 22 24 22 C30 22 34 16 34 12 C34 8 30 2 24 2Z" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.6"/>
-        <path d="M24 6 L24 18 M18 12 L30 12" stroke="#C9A84C" stroke-width="0.6" opacity="0.4"/>
-        <circle cx="24" cy="12" r="2" fill="#C9A84C" opacity="0.7"/>
-        <path d="M2 12 L12 12 M36 12 L46 12" stroke="#C9A84C" stroke-width="0.6" opacity="0.3" stroke-dasharray="2 2"/>
-      </svg>
-      <div class="art-divider-line"></div>
+    <div class="panel">
+      <div id="gb-wheel"></div>
+      <p class="why" id="r-why"></p>
     </div>
 
-    <span class="tags-label">Select what feels true right now</span>
-    <div class="tags-grid" id="tags-container"></div>
-
-    <div class="art-divider" style="margin: 8px 0 24px;">
-      <div class="art-divider-line"></div>
-      <svg class="art-divider-svg" width="32" height="16" viewBox="0 0 32 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M16 2 Q20 8 16 14 Q12 8 16 2Z" stroke="#C9A84C" stroke-width="0.7" fill="rgba(201,168,76,0.08)" opacity="0.6"/>
-        <path d="M2 8 L10 8 M22 8 L30 8" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
-      </svg>
-      <div class="art-divider-line"></div>
+    <div class="alch">
+      <p class="k" id="a-k"></p>
+      <p class="theme" id="a-theme"></p>
+      <p class="q" id="a-q"></p>
     </div>
 
-    <div class="textarea-wrap">
-      <span class="textarea-label">Or describe it in your own words</span>
-      <textarea class="symptom-textarea" id="custom-input" placeholder="I've been feeling... (share as much or as little as you want)"></textarea>
+    <p class="pattern" id="r-pattern"></p>
+
+    <div class="block"><h2>What your body is doing</h2><p id="r-doing"></p></div>
+    <div class="block"><h2>What it may be holding</h2><p id="r-holding"></p></div>
+
+    <div class="try">
+      <p class="sub">Try this now</p>
+      <h2 id="t-title"></h2>
+      <ol id="t-steps"></ol>
     </div>
 
-    <div class="error-msg" id="screen1-error">Please select at least one symptom or describe how you feel.</div>
-    <button class="btn-primary" onclick="goToScreen2()">Reveal My Body Decode ✦</button>
-  </div>
+    <p class="snap">This reading is a snapshot, not an identity. You never finish the compass. You get better at reading it.</p>
 
-  <!-- SCREEN 2: LEAD CAPTURE -->
-  <div id="screen-2" class="screen">
-    <div class="lead-card">
-      <p class="lead-overline">Almost there</p>
-      <h2 class="lead-title">Save Your Spot<br>in the Vortex</h2>
-      <p class="lead-subtitle">Enter your details and your full decode will appear. You can save or download it right from the page.</p>
-      <div class="input-group">
-        <label class="input-label" for="first-name">First Name</label>
-        <input type="text" id="first-name" class="form-input" placeholder="Your first name">
-      </div>
-      <div class="input-group">
-        <label class="input-label" for="email">Email</label>
-        <input type="email" id="email" class="form-input" placeholder="your@email.com">
-      </div>
-      <p class="consent-text">By continuing, you agree to receive your decode results and occasional wellness insights from Gaja Bohème. No spam, ever. Unsubscribe anytime.</p>
-      <div class="error-msg" id="screen2-error">Please fill in your name and a valid email.</div>
-      <button class="btn-primary" onclick="runDecode()">Show Me My Decode ✦</button>
-      <button class="btn-secondary" onclick="showScreen(1)">← Go Back</button>
-    </div>
-  </div>
-
-  <!-- SCREEN: LOADING -->
-  <div id="screen-loading" class="screen">
-    <div class="loading-state">
-      <div class="loading-orb"></div>
-      <p class="loading-text" id="loading-text">Reading your body...</p>
-      <p class="loading-sub"><span class="dots"><span></span><span></span><span></span></span></p>
-    </div>
-  </div>
-
-  <!-- SCREEN 3: RESULTS -->
-  <div id="screen-3" class="screen">
-
-    <div class="result-header">
-      <p class="result-greeting" id="result-greeting"></p>
-      <h2 class="result-title">Here Is What Your<br><em>Body Is Saying</em></h2>
-    </div>
-
-    <!-- Decode -->
-    <div class="decode-section">
-      <div class="section-eyebrow">
-        <div class="section-eyebrow-line"></div>
-        <span class="section-eyebrow-text">✦ Your Personal Decode</span>
-        <div class="section-eyebrow-line"></div>
-      </div>
-      <div class="decode-text" id="decode-content"></div>
-    </div>
-
-    <!-- Section divider -->
-    <div class="section-divider">
-      <div class="section-divider-line"></div>
-      <div class="section-divider-center">
-        <svg width="64" height="32" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.55">
-          <path d="M32 4 C26 4 20 10 20 16 C20 22 26 28 32 28 C38 28 44 22 44 16 C44 10 38 4 32 4Z" stroke="#C9A84C" stroke-width="0.7" fill="none"/>
-          <path d="M32 8 L32 24 M24 16 L40 16" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/>
-          <circle cx="32" cy="16" r="2.5" fill="#C9A84C" opacity="0.8"/>
-          <path d="M8 10 Q16 16 8 22" stroke="#C9A84C" stroke-width="0.6" fill="none" opacity="0.4"/>
-          <path d="M56 10 Q48 16 56 22" stroke="#C9A84C" stroke-width="0.6" fill="none" opacity="0.4"/>
-          <path d="M2 16 L16 16 M48 16 L62 16" stroke="#C9A84C" stroke-width="0.5" opacity="0.3" stroke-dasharray="2 3"/>
-        </svg>
-      </div>
-      <div class="section-divider-line"></div>
-    </div>
-
-    <!-- Compass -->
-    <div class="compass-section">
-      <div class="section-eyebrow">
-        <div class="section-eyebrow-line"></div>
-        <span class="section-eyebrow-text">✦ Your Vortex Compass Direction</span>
-        <div class="section-eyebrow-line"></div>
-      </div>
-      <div class="compass-wrap">
-        <div class="compass-glow-ring" id="compass-glow-ring"></div>
-
-        <!-- North -->
-        <span class="compass-direction north" id="dir-north">
-          Connect<br>
-          <small style="font-size:10px;opacity:0.65;font-family:var(--font-body);letter-spacing:0.12em;">NORTH</small>
-        </span>
-        <!-- East -->
-        <span class="compass-direction east" id="dir-east">
-          Shine<br>
-          <small style="font-size:10px;opacity:0.65;font-family:var(--font-body);letter-spacing:0.12em;">EAST</small>
-        </span>
-        <!-- South -->
-        <span class="compass-direction south" id="dir-south">
-          Nourish<br>
-          <small style="font-size:10px;opacity:0.65;font-family:var(--font-body);letter-spacing:0.12em;">SOUTH</small>
-        </span>
-        <!-- West -->
-        <span class="compass-direction west" id="dir-west">
-          Release<br>
-          <small style="font-size:10px;opacity:0.65;font-family:var(--font-body);letter-spacing:0.12em;">WEST</small>
-        </span>
-
-        <svg class="compass-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" id="compass-svg">
-          <defs>
-            <radialGradient id="circleGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#1E5C2A" stop-opacity="0.35"/>
-              <stop offset="100%" stop-color="#06100a" stop-opacity="0.1"/>
-            </radialGradient>
-            <radialGradient id="activeGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.55"/>
-              <stop offset="60%" stop-color="#1E5C2A" stop-opacity="0.25"/>
-              <stop offset="100%" stop-color="#06100a" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="glow">
-              <feGaussianBlur stdDeviation="3.5" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-            <filter id="needleGlow">
-              <feGaussianBlur stdDeviation="2" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-          <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="1" stroke-dasharray="4 6"/>
-          <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="0.7"/>
-          <circle cx="100" cy="100" r="68" fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
-          <circle cx="100" cy="100" r="68" fill="url(#circleGrad)"/>
-          <circle cx="100" cy="100" r="68" fill="url(#activeGlow)" opacity="0" id="active-glow-circle"/>
-          <line x1="100" y1="10" x2="100" y2="190" stroke="rgba(201,168,76,0.12)" stroke-width="0.7"/>
-          <line x1="10" y1="100" x2="190" y2="100" stroke="rgba(201,168,76,0.12)" stroke-width="0.7"/>
-          <line x1="40" y1="40" x2="50" y2="50" stroke="rgba(201,168,76,0.12)" stroke-width="0.5"/>
-          <line x1="160" y1="40" x2="150" y2="50" stroke="rgba(201,168,76,0.12)" stroke-width="0.5"/>
-          <line x1="40" y1="160" x2="50" y2="150" stroke="rgba(201,168,76,0.12)" stroke-width="0.5"/>
-          <line x1="160" y1="160" x2="150" y2="150" stroke="rgba(201,168,76,0.12)" stroke-width="0.5"/>
-          <circle cx="100" cy="32" r="3.5" fill="rgba(201,168,76,0.3)" id="dot-north"/>
-          <circle cx="168" cy="100" r="3.5" fill="rgba(201,168,76,0.3)" id="dot-east"/>
-          <circle cx="100" cy="168" r="3.5" fill="rgba(201,168,76,0.3)" id="dot-south"/>
-          <circle cx="32" cy="100" r="3.5" fill="rgba(201,168,76,0.3)" id="dot-west"/>
-          <!-- Element glyphs — shown when direction active -->
-          <!-- Air glyph (wavy lines) at North -->
-          <g id="glyph-north" opacity="0" transform="translate(100,100)">
-            <path d="M-8,-6 Q-4,-10 0,-6 Q4,-2 8,-6" stroke="#a8c4d4" stroke-width="1.2" fill="none"/>
-            <path d="M-8,-1 Q-4,-5 0,-1 Q4,3 8,-1" stroke="#a8c4d4" stroke-width="1.2" fill="none"/>
-            <path d="M-8,4 Q-4,0 0,4 Q4,8 8,4" stroke="#a8c4d4" stroke-width="1.2" fill="none"/>
-          </g>
-          <!-- Fire glyph at East -->
-          <g id="glyph-east" opacity="0" transform="translate(100,100)">
-            <path d="M0,-10 C6,-6 8,0 4,4 C8,0 4,-4 0,-10Z" stroke="#d4724a" stroke-width="1" fill="rgba(212,114,74,0.2)"/>
-            <path d="M-4,-4 C0,0 2,4 0,8 C4,2 2,-2 -4,-4Z" stroke="#d4724a" stroke-width="0.8" fill="none"/>
-          </g>
-          <!-- Water glyph at South -->
-          <g id="glyph-south" opacity="0" transform="translate(100,100)">
-            <path d="M0,-10 C6,-4 6,4 0,8 C-6,4 -6,-4 0,-10Z" stroke="#4a8fa8" stroke-width="1" fill="rgba(74,143,168,0.15)"/>
-            <path d="M-4,0 Q0,-4 4,0" stroke="#4a8fa8" stroke-width="0.8" fill="none"/>
-          </g>
-          <!-- Earth glyph at West -->
-          <g id="glyph-west" opacity="0" transform="translate(100,100)">
-            <rect x="-7" y="-7" width="14" height="14" rx="1" stroke="#8a6a3a" stroke-width="1" fill="rgba(138,106,58,0.15)"/>
-            <line x1="-7" y1="0" x2="7" y2="0" stroke="#8a6a3a" stroke-width="0.8"/>
-            <line x1="0" y1="-7" x2="0" y2="7" stroke="#8a6a3a" stroke-width="0.8"/>
-          </g>
-          <polygon points="100,34 105,100 100,95 95,100" fill="#C9A84C" opacity="0.85" id="needle-up" filter="url(#needleGlow)"/>
-          <polygon points="100,166 105,100 100,106 95,100" fill="rgba(201,168,76,0.25)" id="needle-down"/>
-          <circle cx="100" cy="100" r="7" fill="var(--bg)" stroke="rgba(201,168,76,0.7)" stroke-width="1.5"/>
-          <circle cx="100" cy="100" r="3" fill="var(--gold)"/>
-        </svg>
-      </div>
-
-      <p class="compass-result-label" id="compass-label"></p>
-      <p class="compass-result-sub" id="compass-sublabel"></p>
-
-      <!-- Element badge -->
-      <div class="compass-element-wrap">
-        <div class="element-badge" id="element-badge"></div>
-      </div>
-
-      <p class="compass-explanation" id="compass-explanation"></p>
-    </div>
-
-    <!-- Section divider -->
-    <div class="section-divider">
-      <div class="section-divider-line"></div>
-      <div class="section-divider-center">
-        <svg width="40" height="20" viewBox="0 0 40 20" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
-          <path d="M20 2 Q28 6 28 10 Q28 14 20 18 Q12 14 12 10 Q12 6 20 2Z" stroke="#C9A84C" stroke-width="0.7" fill="rgba(201,168,76,0.06)"/>
-          <path d="M20 2 L20 18" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/>
-          <path d="M2 10 L10 10 M30 10 L38 10" stroke="#C9A84C" stroke-width="0.5" opacity="0.3"/>
-        </svg>
-      </div>
-      <div class="section-divider-line"></div>
-    </div>
-
-    <!-- Micro guidance -->
-    <div class="micro-wrap" id="micro-guidance-wrap" style="display:none;">
-      <div class="section-eyebrow">
-        <div class="section-eyebrow-line"></div>
-        <span class="section-eyebrow-text">✦ One Place to Start</span>
-        <div class="section-eyebrow-line"></div>
-      </div>
-      <div class="micro-inner">
-        <p class="micro-text" id="micro-guidance"></p>
+    <div class="next">
+      <p class="bridge" id="r-bridge"></p>
+      <a class="btn btn-primary" id="cta" href="https://gajaboheme.com/experiences" target="_blank" rel="noopener">Book a session with Laura</a>
+      <p class="print-cta">Book a session with Laura: gajaboheme.com/experiences</p>
+      <p class="flow">Want to start at home first? <a href="https://gajaboheme.com/body-flow" target="_blank" rel="noopener">Try the Body Flow course</a>.</p>
+      <p class="print-cta">Or start at home with the Body Flow course: gajaboheme.com/body-flow</p>
+      <div class="after noprint">
+        <button class="btn btn-quiet" onclick="window.print()">Save as PDF</button>
+        <button class="link" onclick="startOver()">Start over</button>
       </div>
     </div>
 
-    <div class="section-divider" id="micro-divider" style="display:none;">
-      <div class="section-divider-line"></div>
-      <div class="section-divider-center">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.45">
-          <path d="M12 2 L13.5 9 L20 7 L15 12 L20 17 L13.5 15 L12 22 L10.5 15 L4 17 L9 12 L4 7 L10.5 9 Z" stroke="#C9A84C" stroke-width="0.8" fill="rgba(201,168,76,0.1)"/>
-        </svg>
-      </div>
-      <div class="section-divider-line"></div>
-    </div>
+    <p class="foot">For self-reflection only. Not medical advice.</p>
+  </section>
 
-    <!-- Open loop + CTA -->
-    <div class="open-loop-wrap" id="open-loop-wrap">
-      <p class="open-loop-text" id="open-loop-text"></p>
-    </div>
+</main>
 
-    <div class="cta-section">
-      <p class="cta-tension-line">Most people stop at awareness. That is why the pattern repeats.</p>
-      <p class="cta-body-text">What you just saw is a starting point. Your body does not operate in isolated symptoms. It follows patterns. This is the exact framework I use to guide people through deeper change.</p>
-      <a href="https://gajaboheme.com/services" target="_blank" class="cta-btn-primary">Go Deeper Into Your Body's Pattern ✦</a>
-      <a href="https://gajaboheme.com/sacred-alchemist-academy" target="_blank" class="cta-btn-secondary">Understand the Full Method</a>
-    </div>
-
-    <div style="margin-top:36px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
-      <button class="btn-download" onclick="downloadPDF()">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M7 1 L7 9 M4 6.5 L7 9.5 L10 6.5" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M2 11 L12 11" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
-        Save as PDF
-      </button>
-      <button class="btn-download" onclick="downloadDecode()" style="font-size:11px;padding:11px 24px;opacity:0.7;">
-        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M7 1 L7 9 M4 6.5 L7 9.5 L10 6.5" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M2 11 L12 11" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
-        Download as Text
-      </button>
-      <button class="btn-secondary" style="width:auto;padding:11px 28px;font-size:11px;" onclick="startOver()">Start a New Decode</button>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-divider"></div>
-    <p class="footer-line">Gaja Bohème Holistic Wellness · South Florida · Cater to Your Higher Self</p>
-    <p class="footer-disclaimer">This tool is offered from a psychosomatic and spiritual lens and is intended for self-reflection and personal insight only. It does not constitute medical advice, diagnosis, or treatment. Please consult a qualified healthcare professional for any physical or mental health concerns.</p>
-  </footer>
-
-</div>
+<!-- Gaja Bohème · Living Compass wheel for The Private Sanctuary.
+     Usage: <div id="gb-wheel"></div> then
+     GBCompass.draw(document.getElementById('gb-wheel'), {
+       primary:'connect', secondary:'release', stage:'Clearing', stageDirection:'connect'
+     });
+     Directions: connect, shine, nourish, release, expand
+     Stages: Breaking Down, Clearing, Seeing, Living It
+     Tapping a direction fires: el.addEventListener('compass-select', e => e.detail.direction) -->
+<style>
+.gbw{position:relative;width:100%;max-width:460px;aspect-ratio:1;margin:0 auto;border-radius:2px;
+  background:radial-gradient(ellipse at 50% 45%,#36533F 0%,#2F4A38 55%,#243B2D 100%);}
+.gbw svg{display:block;width:100%;height:100%;overflow:visible}
+.gbw .rot{transform-origin:0 0;transition:transform 2.6s cubic-bezier(.2,.7,.2,1),opacity 1.4s ease}
+.gbw.pre .rot{transform:rotate(-30deg) scale(.92);opacity:0}
+.gbw .seg{stroke:rgba(187,158,81,.55);stroke-width:1.3;fill-opacity:.1;cursor:pointer;
+  transition:fill-opacity .9s ease,transform 1.1s cubic-bezier(.3,.7,.2,1) .9s}
+.gbw .seg.on{fill-opacity:.85}
+.gbw .seg.lift{fill-opacity:1;stroke:#BB9E51;stroke-width:2.4;filter:drop-shadow(0 0 7px rgba(187,158,81,.65))}
+.gbw .lbl{font:500 22px Jost,Arial,sans-serif;letter-spacing:5px;fill:rgba(217,199,161,.6);cursor:pointer}
+.gbw .lbl.on{fill:#F5F1EA}
+.gbw .core{fill:rgba(187,158,81,.06);stroke:rgba(187,158,81,.7);stroke-width:1.3;cursor:pointer}
+.gbw .core.on{fill:rgba(187,158,81,.28);stroke:#BB9E51;stroke-width:2.2}
+.gbw .thread{fill:none;stroke:#BB9E51;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;
+  transition:stroke-dashoffset 1.8s ease 1.6s}
+.gbw.go .thread{stroke-dashoffset:0}
+.gbw .ering{opacity:0;filter:drop-shadow(0 0 8px rgba(187,158,81,.7));transition:opacity 1.2s ease 1s}
+.gbw.go .ering{opacity:1}
+.gbw .tick{animation:gbwTurn 240s linear infinite;transform-origin:0 0}
+@keyframes gbwTurn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gbw *{transition:none!important;animation:none!important}}
+</style>
+<script>
+window.GBCompass = (function(){
+  var NS='http://www.w3.org/2000/svg';
+  var DIRS={connect:[-135,-45],shine:[-45,45],nourish:[45,135],release:[135,225]};
+  var NAMES={connect:'CONNECT',shine:'SHINE',nourish:'NOURISH',release:'RELEASE'};
+  var STAGES=[['Breaking Down','#241F1C',380,470],['Clearing','#F5F1EA',290,380],['Seeing','#BB9E51',200,290],['Living It','#601010',120,200]];
+  function rad(a){return a*Math.PI/180}
+  function pt(r,a){return [r*Math.cos(rad(a)),r*Math.sin(rad(a))]}
+  function f(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}
+  function wedge(r0,r1,a0,a1){return 'M'+f(pt(r1,a0))+' A'+r1+' '+r1+' 0 0 1 '+f(pt(r1,a1))+' L'+f(pt(r0,a1))+' A'+r0+' '+r0+' 0 0 0 '+f(pt(r0,a0))+'Z'}
+  function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function key(s){return String(s||'').trim().toLowerCase()}
+  function dir(s){s=key(s);var n=['connect','shine','nourish','release','expand'];for(var i=0;i<n.length;i++){if(s.indexOf(n[i])>-1)return n[i]}return s.indexOf('center')>-1?'expand':''}
+  function stageIdx(s){s=key(s);var lat=['nigredo','albedo','citrinitas','rubedo'];for(var i=0;i<4;i++){if(s.indexOf(key(STAGES[i][0]))>-1||s.indexOf(lat[i])>-1)return i}return -1}
+  function draw(host,o){
+    o=o||{}; var P=dir(o.primary), S=dir(o.secondary), SD=dir(o.stageDirection||o.primary);
+    var si=stageIdx(o.stage);
+    host.innerHTML=''; host.classList.add('gbw','pre');
+    var svg=el('svg',{viewBox:'-650 -650 1300 1300',role:'img','aria-label':'Your Vortex compass'},host);
+    var tk=el('g',{'class':'tick'},svg);
+    el('circle',{r:494,fill:'none',stroke:'rgba(187,158,81,.4)'},tk);
+    for(var i=0;i<120;i++){var l=i%10?6:14,a=pt(494,i*3),b=pt(494+l,i*3);
+      el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'rgba(187,158,81,'+(i%10?.3:.6)+')'},tk);}
+    var g=el('g',{'class':'rot'},svg);
+    function pick(d){host.dispatchEvent(new CustomEvent('compass-select',{detail:{direction:d}}))}
+    Object.keys(DIRS).forEach(function(d){
+      var A=DIRS[d], mid=(A[0]+A[1])/2, on=(d===P||d===S);
+      STAGES.forEach(function(s,i){
+        var p=el('path',{d:wedge(s[2]+3,s[3]-3,A[0]+1.1,A[1]-1.1),fill:s[1],'class':'seg'+(on?' on':'')},g);
+        if(d===SD && i===si){ p.classList.add('lift'); var v=pt(30,mid); p.dataset.t='translate('+v[0]+'px,'+v[1]+'px)'; }
+        p.addEventListener('click',function(){pick(d)});
+      });
+      var q=pt(548,mid), t=el('text',{x:q[0],y:q[1]+8,'text-anchor':'middle','class':'lbl'+(on?' on':'')},g);
+      t.textContent=NAMES[d]; t.addEventListener('click',function(){pick(d)});
+    });
+    var eon=(P==='expand'||S==='expand');
+    var c=el('circle',{r:112,'class':'core'+(eon?' on':'')},g); c.addEventListener('click',function(){pick('expand')});
+    var ct=el('text',{y:8,'text-anchor':'middle','class':'lbl'+(eon?' on':'')},g); ct.textContent='EXPAND';
+    if(SD==='expand' && si>-1){ el('circle',{r:122,fill:'none',stroke:STAGES[si][1],'stroke-width':16,'class':'ering'},g); }
+    if(P && S && P!==S){
+      var anc=function(d){return d==='expand'?[0,0]:pt(235,(DIRS[d][0]+DIRS[d][1])/2)};
+      var A1=anc(P),B1=anc(S), cx=(A1[0]+B1[0])/2*.35, cy=(A1[1]+B1[1])/2*.35;
+      if(Math.hypot(A1[0]+B1[0],A1[1]+B1[1])<60){cx=0;cy=0}
+      el('path',{d:'M'+f(A1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+f(B1),'class':'thread',pathLength:1},g);
+      [A1,B1].forEach(function(p){el('circle',{cx:p[0],cy:p[1],r:9,fill:'#BB9E51'},g)});
+    }
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      host.classList.remove('pre'); host.classList.add('go');
+      var L=host.querySelector('.lift'); if(L) L.style.transform=L.dataset.t;
+    });});
+  }
+  return {draw:draw};
+})();
+</script>
 
 <script>
-  var TAGS = [
-    { label: "Exhaustion",         icon: "🔥" },
-    { label: "Tight chest",        icon: "💨" },
-    { label: "Gut tension",        icon: "🌀" },
-    { label: "Shoulder tension",   icon: "🪨" },
-    { label: "Numbness",           icon: "🌫️" },
-    { label: "Racing mind",        icon: "⚡" },
-    { label: "Sugar cravings",     icon: "🍯" },
-    { label: "No motivation",      icon: "🌑" },
-    { label: "Heart heavy",        icon: "🫀" },
-    { label: "Overwhelmed",        icon: "🌊" },
-    { label: "Sleep issues",       icon: "🌙" },
-    { label: "Feeling unseen",     icon: "👁️" },
-    { label: "Grief",              icon: "🌧️" },
-    { label: "Fear of visibility", icon: "🪞" },
-    { label: "Always giving",      icon: "🤲" },
-    { label: "Lower back pain",    icon: "🌿" },
-    { label: "Skin issues",        icon: "🍃" },
-    { label: "Headaches",          icon: "💫" },
-    { label: "Anxiety",            icon: "🌪️" },
-    { label: "Brain fog",          icon: "☁️" },
-    { label: "Jaw tension",        icon: "🔒" },
-    { label: "Throat tight",       icon: "🎙️" },
-    { label: "Digestive issues",   icon: "🌱" },
-    { label: "Skipping meals",     icon: "🍵" }
-  ];
+var TAGS = ["Exhaustion","Tight chest","Gut tension","Shoulder tension","Numbness","Racing mind","Sugar cravings","No motivation","Heart heavy","Overwhelmed","Sleep issues","Feeling unseen","Grief","Fear of visibility","Always giving","Lower back pain","Skin issues","Headaches","Anxiety","Brain fog","Jaw tension","Throat tight","Digestive issues","Skipping meals"];
 
-  var GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/Mk6qgk4V5NI1q3R0QLYa/webhook-trigger/ZP4Mf48Evn9RfwwPzNXy";
+var GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/Mk6qgk4V5NI1q3R0QLYa/webhook-trigger/ZP4Mf48Evn9RfwwPzNXy";
 
-  // Element config
-  var ELEMENT_CONFIG = {
-    NORTH: { element: 'Air',   cls: 'air',   glyph: '🌬️', svgGlyph: 'glyph-north' },
-    EAST:  { element: 'Fire',  cls: 'fire',  glyph: '🔥', svgGlyph: 'glyph-east'  },
-    SOUTH: { element: 'Water', cls: 'water', glyph: '💧', svgGlyph: 'glyph-south' },
-    WEST:  { element: 'Earth', cls: 'earth', glyph: '🌍', svgGlyph: 'glyph-west'  }
-  };
+var DIR = {
+  connect:{label:'Connect',card:'North',el:'Air',theme:'Belonging',q:'Can you stay connected without leaving yourself?',ghl:'NORTH'},
+  shine:{label:'Shine',card:'East',el:'Fire',theme:'Illumination',q:'Can you express what’s true?',ghl:'EAST'},
+  nourish:{label:'Nourish',card:'South',el:'Water',theme:'Restoration',q:'Can you receive?',ghl:'SOUTH'},
+  release:{label:'Release',card:'West',el:'Earth',theme:'Liberation',q:'Can you let go?',ghl:'WEST'},
+  expand:{label:'Expand',card:'Center',el:'Ether',theme:'Becoming',q:'Can you allow yourself to change?',ghl:'CENTER'}
+};
 
-  var selectedTags = [];
+var selected = [];
+var $ = function(id){ return document.getElementById(id); };
 
-  window.addEventListener('DOMContentLoaded', function () {
-    renderTags();
-    showScreen(1);
-    registerServiceWorker();
+window.addEventListener('DOMContentLoaded', function(){
+  var box = $('tags');
+  TAGS.forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tag'; b.textContent = t;
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', function(){
+      var i = selected.indexOf(t);
+      if (i > -1) { selected.splice(i,1); b.classList.remove('selected'); b.setAttribute('aria-pressed','false'); }
+      else { selected.push(t); b.classList.add('selected'); b.setAttribute('aria-pressed','true'); }
+    });
+    box.appendChild(b);
   });
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
+});
 
-  function registerServiceWorker() {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(function() {});
-    }
-  }
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  $('screen-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
 
-  function renderTags() {
-    var container = document.getElementById('tags-container');
-    TAGS.forEach(function (tag) {
-      var el = document.createElement('button');
-      el.className = 'tag';
-      el.innerHTML = '<span class="tag-icon">' + tag.icon + '</span>' + tag.label;
-      el.addEventListener('click', function () { toggleTag(el, tag.label); });
-      container.appendChild(el);
+function goToScreen2(){
+  if (!selected.length && !$('custom').value.trim()) { $('e1').classList.add('on'); return; }
+  $('e1').classList.remove('on');
+  showScreen(2);
+}
+
+function startOver(){
+  selected = [];
+  document.querySelectorAll('.tag').forEach(function(t){ t.classList.remove('selected'); t.setAttribute('aria-pressed','false'); });
+  $('custom').value = '';
+  showScreen(1);
+}
+
+var msgs = ["Reading your body...","Listening to what it's carrying...","Finding your direction...","Almost there..."];
+var mi = 0, mt = null;
+function loadingText(){
+  mi = 0; $('ltext').textContent = msgs[0];
+  clearInterval(mt);
+  mt = setInterval(function(){
+    mi = (mi + 1) % msgs.length;
+    var el = $('ltext'); el.style.opacity = 0;
+    setTimeout(function(){ el.textContent = msgs[mi]; el.style.opacity = 1; }, 300);
+  }, 2600);
+}
+
+async function runDecode(){
+  var name = $('fname').value.trim();
+  var email = $('email').value.trim();
+  var custom = $('custom').value.trim();
+  var e2 = $('e2');
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e2.textContent = 'Add your name and a valid email.'; e2.classList.add('on'); return; }
+  e2.classList.remove('on');
+
+  var symptoms = selected.slice();
+  if (custom) symptoms.push(custom);
+
+  showScreen('loading'); loadingText();
+  try {
+    var r = await fetch('/api/decode', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ name:name, email:email, symptoms:symptoms })
     });
-  }
-
-  function toggleTag(el, label) {
-    if (selectedTags.includes(label)) {
-      selectedTags = selectedTags.filter(function (t) { return t !== label; });
-      el.classList.remove('selected');
-    } else {
-      selectedTags.push(label);
-      el.classList.add('selected');
+    if (!r.ok) {
+      var ed = {}; try { ed = await r.json(); } catch(x){}
+      throw new Error(ed.error || 'Please try again in a moment.');
     }
-  }
+    var data = await r.json();
+    var result = data.result;
+    if (!result || !DIR[result.primary]) throw new Error('The reading came back incomplete. Please try again.');
 
-  function showScreen(id) {
-    document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('active'); });
-    var target = document.getElementById('screen-' + id);
-    if (target) { target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  }
-
-  function goToScreen2() {
-    var custom = document.getElementById('custom-input').value.trim();
-    var errEl = document.getElementById('screen1-error');
-    if (selectedTags.length === 0 && !custom) { errEl.classList.add('visible'); return; }
-    errEl.classList.remove('visible');
+    sendToGHL(name, email, symptoms, custom, result);
+    renderResults(name, result, symptoms);
+    clearInterval(mt);
+    showScreen(3);
+    setTimeout(function(){ drawCompass(result); }, 350);
+  } catch (err) {
+    clearInterval(mt);
     showScreen(2);
+    e2.textContent = 'Something went wrong. ' + err.message;
+    e2.classList.add('on');
   }
+}
 
-  function startOver() {
-    selectedTags = [];
-    document.querySelectorAll('.tag').forEach(function (t) { t.classList.remove('selected'); });
-    document.getElementById('custom-input').value = '';
-    document.getElementById('first-name').value = '';
-    document.getElementById('email').value = '';
-    // Reset element badge
-    var badge = document.getElementById('element-badge');
-    badge.className = 'element-badge';
-    badge.textContent = '';
-    showScreen(1);
-  }
+function drawCompass(result){
+  var host = $('gb-wheel');
+  host.className = '';           // reset so the thread animation replays
+  GBCompass.draw(host, { primary: result.primary, secondary: result.secondary || '' });
+}
 
-  async function runDecode() {
-    var name = document.getElementById('first-name').value.trim();
-    var email = document.getElementById('email').value.trim();
-    var custom = document.getElementById('custom-input').value.trim();
-    var errEl = document.getElementById('screen2-error');
+function renderResults(name, r, symptoms){
+  var p = DIR[r.primary];
+  var s = r.secondary && DIR[r.secondary] ? DIR[r.secondary] : null;
 
-    if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      errEl.classList.add('visible'); return;
-    }
-    errEl.classList.remove('visible');
+  $('r-eyebrow').textContent = 'A reading for ' + name;
+  var h = $('r-title'); h.textContent = '';
+  h.appendChild(document.createTextNode('Your compass is pointing toward '));
+  var em = document.createElement('em'); em.textContent = p.label; h.appendChild(em);
+  h.appendChild(document.createTextNode('.'));
+  $('r-beside').textContent = s ? s.label + ' close beside it.' : '';
+  $('r-why').textContent = r.whyDirection;
 
-    var symptoms = selectedTags.slice();
-    if (custom) symptoms.push(custom);
+  $('a-k').textContent = 'The Alchemist at Work · ' + p.card + ' · ' + p.el;
+  $('a-theme').textContent = p.theme;
+  $('a-q').textContent = p.q;
 
-    showScreen('loading');
-    animateLoadingText();
+  $('r-pattern').textContent = r.pattern;
+  $('r-doing').textContent = r.doing;
+  $('r-holding').textContent = r.holding;
 
-    try {
-      var response = await fetch('/api/decode', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name, email: email, symptoms: symptoms })
-      });
+  $('t-title').textContent = r.tryThis.title;
+  var ol = $('t-steps'); ol.textContent = '';
+  r.tryThis.steps.forEach(function(st){ var li = document.createElement('li'); li.textContent = st; ol.appendChild(li); });
 
-      if (!response.ok) {
-        var errData = await response.json();
-        throw new Error(errData.error || 'Something went wrong. Please try again.');
-      }
+  $('r-bridge').textContent = r.bridge || 'There’s more underneath this, and it’s easier to see with someone beside you.';
 
-      var data = await response.json();
-      var result = data.result;
+  var d = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  var ph = $('print-head'); ph.textContent = '';
+  var st = document.createElement('strong'); st.textContent = 'Vortex Body Decoder · Gaja Bohème'; ph.appendChild(st);
+  ph.appendChild(document.createTextNode('Prepared for ' + name + ' · ' + d + ' · What you shared: ' + symptoms.join(', ')));
+}
 
-      sendToGHL(name, email, symptoms, custom, result);
-      renderResults(name, result);
-      showScreen(3);
-
-    } catch (err) {
-      showScreen(2);
-      var errEl2 = document.getElementById('screen2-error');
-      errEl2.textContent = 'Something went wrong: ' + err.message;
-      errEl2.classList.add('visible');
-    }
-  }
-
-  var loadingMessages = [
-    "Reading your body...",
-    "Listening to what it is carrying...",
-    "Mapping your Vortex direction...",
-    "Your decode is almost ready..."
-  ];
-  var loadingIdx = 0;
-  var loadingTimer = null;
-
-  function animateLoadingText() {
-    loadingIdx = 0;
-    var el = document.getElementById('loading-text');
-    if (loadingTimer) clearInterval(loadingTimer);
-    el.textContent = loadingMessages[0];
-    loadingTimer = setInterval(function () {
-      loadingIdx = (loadingIdx + 1) % loadingMessages.length;
-      el.style.opacity = '0';
-      setTimeout(function () { el.textContent = loadingMessages[loadingIdx]; el.style.opacity = '1'; }, 300);
-    }, 2200);
-  }
-
-  function renderResults(name, result) {
-    if (loadingTimer) clearInterval(loadingTimer);
-
-    document.getElementById('result-greeting').textContent = 'For you, ' + name;
-
-    // Decode paragraphs
-    var decodeEl = document.getElementById('decode-content');
-    var paragraphs = result.decode.split('||').map(function (p) { return p.trim(); }).filter(Boolean);
-    var html = '';
-    paragraphs.forEach(function (p, i) {
-      if (i === 1 && paragraphs.length >= 3) {
-        html += '<div class="pull-quote"><p>' + p + '</p></div>';
-      } else {
-        html += '<p>' + p + '</p>';
-      }
-    });
-    decodeEl.innerHTML = html;
-
-    // Compass + element
-    animateCompass(result.direction);
-    document.getElementById('compass-label').textContent = result.directionLabel;
-    document.getElementById('compass-sublabel').textContent = result.direction;
-
-    // Element badge
-    var elementText = result.directionElement || (ELEMENT_CONFIG[result.direction] ? ELEMENT_CONFIG[result.direction].element : '');
-    var elConfig = ELEMENT_CONFIG[result.direction];
-    if (elementText && elConfig) {
-      var badge = document.getElementById('element-badge');
-      badge.className = 'element-badge ' + elConfig.cls;
-      badge.innerHTML = '<span class="element-glyph">' + elConfig.glyph + '</span>' + elementText;
-      setTimeout(function() { badge.classList.add('visible'); }, 900);
-    }
-
-    document.getElementById('compass-explanation').textContent = result.compassExplanation;
-
-    // Micro guidance
-    if (result.microGuidance) {
-      document.getElementById('micro-guidance').textContent = result.microGuidance;
-      document.getElementById('micro-guidance-wrap').style.display = 'block';
-      document.getElementById('micro-divider').style.display = 'flex';
-    }
-
-    // Open loop
-    if (result.openLoop) {
-      document.getElementById('open-loop-text').textContent = result.openLoop;
-    }
-  }
-
-  function animateCompass(direction) {
-    var dirMap = {
-      NORTH: { el: 'dir-north', dot: 'dot-north', angle: 0,   glyph: 'glyph-north' },
-      EAST:  { el: 'dir-east',  dot: 'dot-east',  angle: 90,  glyph: 'glyph-east'  },
-      SOUTH: { el: 'dir-south', dot: 'dot-south', angle: 180, glyph: 'glyph-south' },
-      WEST:  { el: 'dir-west',  dot: 'dot-west',  angle: 270, glyph: 'glyph-west'  }
-    };
-
-    // Reset all
-    Object.values(dirMap).forEach(function (d) {
-      document.getElementById(d.el).classList.remove('active');
-      document.getElementById(d.dot).setAttribute('fill', 'rgba(201,168,76,0.3)');
-      document.getElementById(d.dot).setAttribute('r', '3.5');
-      document.getElementById(d.glyph).setAttribute('opacity', '0');
-    });
-    document.getElementById('active-glow-circle').setAttribute('opacity', '0');
-    document.getElementById('compass-glow-ring').classList.remove('active');
-
-    var target = dirMap[direction];
-    if (!target) return;
-
-    // Animate needle rotation
-    var needle = document.getElementById('needle-up');
-    needle.style.transformOrigin = '100px 100px';
-    needle.style.transform = 'rotate(' + target.angle + 'deg)';
-    needle.style.transition = 'transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1)';
-
-    // Light up after needle lands
-    setTimeout(function () {
-      document.getElementById(target.el).classList.add('active');
-      document.getElementById(target.dot).setAttribute('fill', '#C9A84C');
-      document.getElementById(target.dot).setAttribute('r', '6');
-      document.getElementById('active-glow-circle').setAttribute('opacity', '1');
-      document.getElementById('compass-glow-ring').classList.add('active');
-
-      // Fade in element glyph
-      var glyphEl = document.getElementById(target.glyph);
-      glyphEl.style.transition = 'opacity 0.6s ease';
-      glyphEl.setAttribute('opacity', '1');
-    }, 700);
-  }
-
-  function downloadDecode() {
-    var name = document.getElementById('result-greeting').textContent.replace('For you, ', '') || 'Your';
-    var decode = document.getElementById('decode-content').innerText || '';
-    var direction = document.getElementById('compass-sublabel').textContent || '';
-    var directionLabel = document.getElementById('compass-label').textContent || '';
-    var elementBadge = document.getElementById('element-badge').textContent || '';
-    var explanation = document.getElementById('compass-explanation').textContent || '';
-    var micro = document.getElementById('micro-guidance').textContent || '';
-    var openLoop = document.getElementById('open-loop-text').textContent || '';
-
-    var content = [
-      'GAJA BOHÈME · THE VORTEX BODY DECODER',
-      '─────────────────────────────────────',
-      '',
-      'For you, ' + name,
-      'Your Personal Decode',
-      '─────────────────────────────────────',
-      decode,
-      '',
-      'Your Vortex Compass Direction',
-      '─────────────────────────────────────',
-      directionLabel + ' · ' + direction + (elementBadge ? ' · ' + elementBadge : ''),
-      '',
-      explanation,
-      '',
-      micro ? ('One Place to Start\n─────────────────────────────────────\n' + micro + '\n') : '',
-      openLoop ? (openLoop + '\n') : '',
-      '─────────────────────────────────────',
-      'Gaja Bohème Holistic Wellness · South Florida',
-      'Cater to Your Higher Self',
-      'gajaboheme.com',
-      '',
-      'This decode is offered from a psychosomatic and spiritual lens',
-      'for self-reflection only. It does not constitute medical advice.'
-    ].join('\n');
-
-    var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'Gaja-Boheme-Body-Decode.txt';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }
-
-  function downloadPDF() {
-    var name = document.getElementById('result-greeting').textContent.replace('For you, ', '') || 'Your';
-    var decode = document.getElementById('decode-content').innerText || '';
-    var direction = document.getElementById('compass-sublabel').textContent || '';
-    var directionLabel = document.getElementById('compass-label').textContent || '';
-    var elementBadge = document.getElementById('element-badge').textContent || '';
-    var explanation = document.getElementById('compass-explanation').textContent || '';
-    var micro = document.getElementById('micro-guidance').textContent || '';
-    var openLoop = document.getElementById('open-loop-text').textContent || '';
-
-    var printWindow = window.open('', '_blank');
-    printWindow.document.write(`<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8">
-  <title>Gaja Boheme Body Decode</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #fff;
-      color: #1a1a1a;
-      font-family: 'Jost', sans-serif;
-      font-size: 13px;
-      line-height: 1.75;
-      padding: 48px 52px;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .header {
-      text-align: center;
-      border-bottom: 1px solid #c9a84c;
-      padding-bottom: 24px;
-      margin-bottom: 32px;
-    }
-    .brand {
-      font-family: 'Jost', sans-serif;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: #8a7035;
-      margin-bottom: 8px;
-    }
-    .title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 28px;
-      font-weight: 300;
-      color: #1a1a1a;
-      margin-bottom: 4px;
-    }
-    .for-name {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #9e9688;
-    }
-    .section-label {
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: #c9a84c;
-      margin-bottom: 12px;
-      margin-top: 32px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: #e8dfc8;
-    }
-    .decode-text {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 16px;
-      font-weight: 300;
-      line-height: 1.85;
-      color: #2a2a2a;
-    }
-    .decode-text p { margin-bottom: 16px; }
-    .compass-box {
-      background: #f9f6ef;
-      border: 1px solid #e0c97a;
-      border-radius: 12px;
-      padding: 24px 28px;
-      margin-top: 8px;
-    }
-    .compass-direction {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
-      font-weight: 400;
-      color: #8a7035;
-      margin-bottom: 4px;
-    }
-    .compass-sub {
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: #b8a060;
-      margin-bottom: 14px;
-    }
-    .compass-explanation {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 15px;
-      font-weight: 300;
-      line-height: 1.8;
-      color: #2a2a2a;
-    }
-    .micro-box {
-      background: #f2f7f3;
-      border-left: 3px solid #1e5c2a;
-      padding: 18px 22px;
-      margin-top: 8px;
-      border-radius: 0 8px 8px 0;
-    }
-    .micro-text {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 15px;
-      font-weight: 300;
-      line-height: 1.8;
-      color: #2a2a2a;
-    }
-    .open-loop {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 16px;
-      font-style: italic;
-      color: #6a6258;
-      text-align: center;
-      margin-top: 32px;
-      padding: 0 20px;
-      line-height: 1.7;
-    }
-    .footer {
-      border-top: 1px solid #e8dfc8;
-      margin-top: 40px;
-      padding-top: 20px;
-      text-align: center;
-    }
-    .footer-brand {
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #9e9688;
-      margin-bottom: 6px;
-    }
-    .footer-disclaimer {
-      font-size: 10px;
-      font-style: italic;
-      color: #b0a898;
-      line-height: 1.65;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-    @media print {
-      body { padding: 32px 40px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="header">
-    <div class="brand">Gaja Bohème · The Vortex Body Decoder</div>
-    <div class="title">Your Personal Decode</div>
-    <div class="for-name">For ${name}</div>
-  </div>
-
-  <div class="section-label">Your Decode</div>
-  <div class="decode-text">${decode.split('\n').filter(Boolean).map(function(p){ return '<p>' + p + '</p>'; }).join('')}</div>
-
-  <div class="section-label">Your Vortex Compass Direction</div>
-  <div class="compass-box">
-    <div class="compass-direction">${directionLabel}</div>
-    <div class="compass-sub">${direction}${elementBadge ? ' · ' + elementBadge : ''}</div>
-    <div class="compass-explanation">${explanation}</div>
-  </div>
-
-  ${micro ? `<div class="section-label">One Place to Start</div>
-  <div class="micro-box"><div class="micro-text">${micro}</div></div>` : ''}
-
-  ${openLoop ? `<div class="open-loop">${openLoop}</div>` : ''}
-
-  <div class="footer">
-    <div class="footer-brand">Gaja Bohème Holistic Wellness · South Florida · gajaboheme.com</div>
-    <div class="footer-disclaimer">This decode is offered for self-reflection and personal insight only. It does not constitute medical advice, diagnosis, or treatment.</div>
-  </div>
-
-  <script>window.onload = function(){ window.print(); }<\/script>
-</body>
-</html>`);
-    printWindow.document.close();
-  }
-
-  function sendToGHL(name, email, symptoms, customInput, result) {
-    if (!GHL_WEBHOOK_URL) return;
-    var payload = {
-      firstName: name,
-      email: email,
-      selectedSymptoms: Array.isArray(symptoms) ? symptoms.join(', ') : symptoms,
-      customInput: customInput || '',
-      compassDirection: result.direction,
-      compassLabel: result.directionLabel,
-      compassElement: result.directionElement || '',
-      fullDecode: result.decode,
-      compassExplanation: result.compassExplanation,
-      microGuidance: result.microGuidance || '',
-      openLoop: result.openLoop || '',
-      rawResultJson: JSON.stringify(result),
-      source: 'AI Body Decoder',
-      tags: ['Vortex-' + result.direction, 'Element-' + (result.directionElement || ''), 'Body Decoder Lead']
-    };
-    fetch(GHL_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).catch(function () {});
-  }
+function sendToGHL(name, email, symptoms, custom, r){
+  if (!GHL_WEBHOOK_URL) return;
+  var p = DIR[r.primary];
+  var payload = {
+    firstName: name,
+    email: email,
+    selectedSymptoms: symptoms.join(', '),
+    customInput: custom || '',
+    compassDirection: p.ghl,
+    compassLabel: p.label,
+    compassElement: p.el,
+    secondaryDirection: r.secondary && DIR[r.secondary] ? DIR[r.secondary].label : '',
+    fullDecode: [r.pattern, r.doing, r.holding].join(' || '),
+    compassExplanation: r.whyDirection,
+    microGuidance: r.tryThis.title + ': ' + r.tryThis.steps.join(' '),
+    openLoop: r.bridge || '',
+    rawResultJson: JSON.stringify(r),
+    source: 'AI Body Decoder',
+    tags: ['Vortex-' + p.ghl, 'Element-' + p.el, 'Body Decoder Lead']
+  };
+  fetch(GHL_WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) }).catch(function(){});
+}
 </script>
 </body>
 </html>
