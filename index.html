@@ -28,8 +28,9 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--ivory);color:var(--charcoal);font-family:'Jost',Arial,sans-serif;font-weight:400;font-size:17px;line-height:1.65;min-height:100vh;
   background-image:radial-gradient(rgba(58,51,47,.035) 1px,transparent 1px);background-size:3px 3px}
 h1,h2,h3{font-family:'IM Fell English','Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1.15;color:var(--charcoal)}
-.band{background:var(--ivy);padding:18px 20px;text-align:center}
-.band img{height:44px;width:auto;display:inline-block}
+.band{background:var(--ivy);padding:20px 20px;text-align:center}
+.logo-link{display:inline-block;line-height:0}
+.band img{height:58px;width:auto;max-width:82vw;display:block}
 .band .wm{display:none;font-family:'Cormorant Garamond',serif;color:var(--ivory);letter-spacing:.18em;text-transform:uppercase;font-size:15px}
 .band.nologo img{display:none}.band.nologo .wm{display:inline}
 .wrap{max-width:640px;margin:0 auto;padding:44px 22px 70px}
@@ -127,8 +128,10 @@ textarea::placeholder,input::placeholder{color:#8d8179}
 <body>
 
 <header class="band" id="band">
-  <img src="https://assets.cdn.filesafe.space/Mk6qgk4V5NI1q3R0QLYa/media/69ac4a45618c8d04bf5350d5.png" alt="Gaja Bohème" onerror="document.getElementById('band').classList.add('nologo')">
-  <span class="wm">Gaja Bohème</span>
+  <a href="https://gajaboheme.com" class="logo-link" aria-label="Gaja Bohème home">
+    <img src="/gaja-logo.svg" alt="Gaja Bohème" width="240" height="58" onerror="document.getElementById('band').classList.add('nologo')">
+    <span class="wm">Gaja Bohème</span>
+  </a>
 </header>
 
 <main class="wrap">
