@@ -40,7 +40,8 @@ h1.hero{font-size:clamp(34px,8vw,50px);margin-bottom:16px}
 h1.hero em{color:var(--oxblood)}
 .lede{font-size:18px;color:var(--ink-soft);max-width:34em;margin-bottom:34px}
 .label{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--charcoal);margin-bottom:12px;display:block}
-.tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.grp{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-weight:500;margin:6px 0 10px}
 .tag{font:400 15px 'Jost',sans-serif;color:var(--charcoal);background:transparent;border:1px solid var(--line);padding:9px 15px;border-radius:2px;cursor:pointer;transition:all .2s ease;min-height:44px}
 .tag:hover{border-color:var(--ivy)}
 .tag.selected{background:var(--ivy);border-color:var(--ivy);color:var(--ivory)}
@@ -74,6 +75,9 @@ textarea::placeholder,input::placeholder{color:#8d8179}
 .panel .gbw{background:none}
 .panel .gbw .lbl{font-size:34px;dominant-baseline:central}
 .why{font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:var(--ivory);text-align:center;max-width:30em;margin:18px auto 0;padding:0 8px}
+.beside-card{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin-top:30px}
+.beside-card .k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-weight:500;margin-bottom:4px}
+.thread-note{font-size:14px;color:var(--ink-soft);margin-top:6px}
 .alch{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold);padding:22px 22px 24px;margin-top:34px}
 .alch .k{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-weight:500}
 .alch .theme{font-family:'IM Fell English',serif;font-size:28px;margin:6px 0 4px}
@@ -103,16 +107,16 @@ textarea::placeholder,input::placeholder{color:#8d8179}
 @media print{
   @page{margin:12mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{background:#fff;background-image:none;font-size:11.5pt;line-height:1.55}
+  body{background:#fff;background-image:none;font-size:10.8pt;line-height:1.5}
   .band,.screen:not(#screen-3),.after,.flow,.btn-primary,.next .btn,.noprint{display:none!important}
   #screen-3{display:block!important;animation:none}
   .wrap{padding:0;max-width:none}
   .print-only{display:block;margin-bottom:16px;font-size:11pt;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:10px}
   .print-only strong{color:var(--charcoal);font-family:'Cormorant Garamond',serif;font-size:15pt;display:block;letter-spacing:.1em;text-transform:uppercase}
   .panel{margin:0;padding:16px 10px;break-inside:avoid}
-  .gbw{max-width:270px}
-  .r-head{margin-bottom:12px}.r-head h1{font-size:26pt}.pattern{margin:22px 0 4px;font-size:19pt}.alch{margin-top:16px;padding:14px 18px}.block{margin-top:16px}.try{margin-top:20px;padding:16px 18px 2px}.why{font-size:14pt;margin-top:10px}.next{margin-top:18px}.print-only{margin-bottom:10px}
-  .alch,.try,.block,.next{break-inside:avoid}
+  .gbw{max-width:240px}.beside-card{margin-top:14px}.thread-note{display:none}
+  .r-head{margin-bottom:12px}.r-head h1{font-size:26pt}.pattern{margin:22px 0 4px;font-size:19pt}.alch{margin-top:16px;padding:14px 18px}.block{margin-top:12px}.block h2{font-size:17pt}.snap{font-size:13pt}.next .bridge{font-size:15pt}.try{margin-top:20px;padding:16px 18px 2px}.why{font-size:14pt;margin-top:10px}.next{margin-top:18px}.print-only{margin-bottom:10px}
+  .alch,.try,.block,.next,.beside-card{break-inside:avoid}
   .snap{margin-top:22px}
   .next .bridge{margin-bottom:6px}
   .print-cta{display:block!important;text-align:center;font-size:12pt;color:var(--oxblood);margin-top:6px}
@@ -131,12 +135,12 @@ textarea::placeholder,input::placeholder{color:#8d8179}
 
   <!-- 1: symptoms -->
   <section id="screen-1" class="screen active">
-    <p class="eyebrow">The Vortex Body Decoder</p>
+    <p class="eyebrow">Free somatic alchemy reading</p>
     <h1 class="hero">What is your body <em>trying to tell you?</em></h1>
-    <p class="lede">Pick what feels true. Add your own words if you want. You'll get a short reading and see where your compass points.</p>
+    <p class="lede">Tap what feels true. Add your own words if you want. You'll get a short reading of your body, mind and spirit, and see where your compass points.</p>
 
-    <span class="label">What feels true right now</span>
-    <div class="tags" id="tags"></div>
+    <span class="label">What feels true right now? Pick as many as you like.</span>
+    <div id="tags"></div>
 
     <span class="label">Anything else, in your own words</span>
     <textarea id="custom" placeholder="I've been feeling..."></textarea>
@@ -178,6 +182,12 @@ textarea::placeholder,input::placeholder{color:#8d8179}
       <p class="why" id="r-why"></p>
     </div>
 
+    <div class="beside-card" id="beside-card" style="display:none">
+      <p class="k" id="b-k"></p>
+      <p id="b-text"></p>
+      <p class="thread-note">The gold line on the wheel joins your two directions.</p>
+    </div>
+
     <div class="alch">
       <p class="k" id="a-k"></p>
       <p class="theme" id="a-theme"></p>
@@ -186,8 +196,9 @@ textarea::placeholder,input::placeholder{color:#8d8179}
 
     <p class="pattern" id="r-pattern"></p>
 
-    <div class="block"><h2>What your body is doing</h2><p id="r-doing"></p></div>
-    <div class="block"><h2>What it may be holding</h2><p id="r-holding"></p></div>
+    <div class="block"><h2>Your body</h2><p id="r-body"></p></div>
+    <div class="block"><h2>Your mind</h2><p id="r-mind"></p></div>
+    <div class="block"><h2>Your spirit</h2><p id="r-spirit"></p></div>
 
     <div class="try">
       <p class="sub">Try this now</p>
@@ -301,7 +312,11 @@ window.GBCompass = (function(){
 </script>
 
 <script>
-var TAGS = ["Exhaustion","Tight chest","Gut tension","Shoulder tension","Numbness","Racing mind","Sugar cravings","No motivation","Heart heavy","Overwhelmed","Sleep issues","Feeling unseen","Grief","Fear of visibility","Always giving","Lower back pain","Skin issues","Headaches","Anxiety","Brain fog","Jaw tension","Throat tight","Digestive issues","Skipping meals"];
+var TAG_GROUPS = [
+  { title: "In your body", tags: ["Tight shoulders","Stiff neck","Jaw clenching","Headaches","Migraines","Tight chest","Shallow breathing","Racing heart","Stomach knots","Bloating","Constipation","Acid reflux","Nausea","Lower back pain","Tight hips","Knee pain","Joint aches","Muscle aches","Tingling or numbness","Cold hands and feet","Dizziness","Ringing in ears","Eye strain","Sinus pressure","Throat tightness","Dry or itchy skin","Breakouts","Hair loss","Swelling or puffiness","Heavy legs","Period pain","Low energy","Trouble sleeping","Waking at 3am","Sugar cravings","Skipping meals","Getting sick a lot"] },
+  { title: "In your mind and mood", tags: ["Racing mind","Overthinking","Brain fog","Overwhelmed","Anxiety","Panic","Irritable","Numb","Sad or heavy","No motivation","Can't relax"] },
+  { title: "In your heart and spirit", tags: ["Feeling unseen","Afraid to be seen","Always giving","Grief","Lonely","Stuck","Restless","Disconnected from myself","Missing who I used to be","Ready for change"] }
+];
 
 var GHL_WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/Mk6qgk4V5NI1q3R0QLYa/webhook-trigger/ZP4Mf48Evn9RfwwPzNXy";
 
@@ -318,16 +333,20 @@ var $ = function(id){ return document.getElementById(id); };
 
 window.addEventListener('DOMContentLoaded', function(){
   var box = $('tags');
-  TAGS.forEach(function(t){
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'tag'; b.textContent = t;
-    b.setAttribute('aria-pressed','false');
-    b.addEventListener('click', function(){
-      var i = selected.indexOf(t);
-      if (i > -1) { selected.splice(i,1); b.classList.remove('selected'); b.setAttribute('aria-pressed','false'); }
-      else { selected.push(t); b.classList.add('selected'); b.setAttribute('aria-pressed','true'); }
+  TAG_GROUPS.forEach(function(g){
+    var h = document.createElement('p'); h.className = 'grp'; h.textContent = g.title; box.appendChild(h);
+    var row = document.createElement('div'); row.className = 'tags'; box.appendChild(row);
+    g.tags.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tag'; b.textContent = t;
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){
+        var i = selected.indexOf(t);
+        if (i > -1) { selected.splice(i,1); b.classList.remove('selected'); b.setAttribute('aria-pressed','false'); }
+        else { selected.push(t); b.classList.add('selected'); b.setAttribute('aria-pressed','true'); }
+      });
+      row.appendChild(b);
     });
-    box.appendChild(b);
   });
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
 });
@@ -411,7 +430,7 @@ function renderResults(name, r, symptoms){
   var p = DIR[r.primary];
   var s = r.secondary && DIR[r.secondary] ? DIR[r.secondary] : null;
 
-  $('r-eyebrow').textContent = 'A reading for ' + name;
+  $('r-eyebrow').textContent = 'A somatic alchemy reading for ' + name;
   var h = $('r-title'); h.textContent = '';
   h.appendChild(document.createTextNode('Your compass is pointing toward '));
   var em = document.createElement('em'); em.textContent = p.label; h.appendChild(em);
@@ -424,8 +443,12 @@ function renderResults(name, r, symptoms){
   $('a-q').textContent = p.q;
 
   $('r-pattern').textContent = r.pattern;
-  $('r-doing').textContent = r.doing;
-  $('r-holding').textContent = r.holding;
+  $('r-body').textContent = r.body;
+  $('r-mind').textContent = r.mind;
+  $('r-spirit').textContent = r.spirit;
+  var bc = $('beside-card');
+  if (s && r.besideNote) { $('b-k').textContent = 'Close beside it: ' + s.label; $('b-text').textContent = r.besideNote; bc.style.display = ''; }
+  else { bc.style.display = 'none'; }
 
   $('t-title').textContent = r.tryThis.title;
   var ol = $('t-steps'); ol.textContent = '';
@@ -451,7 +474,7 @@ function sendToGHL(name, email, symptoms, custom, r){
     compassLabel: p.label,
     compassElement: p.el,
     secondaryDirection: r.secondary && DIR[r.secondary] ? DIR[r.secondary].label : '',
-    fullDecode: [r.pattern, r.doing, r.holding].join(' || '),
+    fullDecode: [r.pattern, r.body, r.mind, r.spirit].join(' || '),
     compassExplanation: r.whyDirection,
     microGuidance: r.tryThis.title + ': ' + r.tryThis.steps.join(' '),
     openLoop: r.bridge || '',

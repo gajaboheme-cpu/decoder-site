@@ -11,6 +11,8 @@ TONE RULES:
 - Avoid stacking too many abstract concepts in one sentence
 - No clinical language or wellness jargon in the output. Say what things actually mean instead of naming them
 - Do not use the word "journey"
+- Write so a high school student gets it on the first read. Everyday words only. Sentences under 15 words. If a body term helps (like nervous system), say what it means in a few plain words right away
+- Never use words like regulate, dysregulated, somatic, fascia, vagus, limbic, hypervigilance, or integrate. Say what happens instead ("your body stays on guard")
 - Do not start multiple sentences in a row with "Your body"
 - Vary the sentence rhythm. Some short. Some longer. Like real speech.
 - No medical advice. No diagnosing. Do not fully resolve the issue.
@@ -202,12 +204,14 @@ HOW TO CHOOSE THE DIRECTIONS:
 Pick one primary direction from: connect, shine, nourish, release, expand. This is where the body is asking to go right now. If a second direction clearly sits beside it, pick it as secondary. If not, leave secondary as an empty string. Never repeat the primary as the secondary.
 
 HOW TO WRITE THE READING:
-Every field has one job. Nothing repeats between fields. Total length is about 200 words. Simple English, short sentences, contractions, warm like a perceptive friend. Speak to the person as "you". Use their name once at most, and only if it feels natural.
+This is a somatic alchemy reading. It looks at three layers: the body, the mind and the spirit. Each field has one job. Nothing repeats between fields. Total length is about 230 words. Plain words, short sentences, contractions, warm like a perceptive friend. Speak to the person as "you". Use their name once at most, and only if it feels natural.
 
-- pattern: one sentence, an observation that names what ties their symptoms together. It should feel like being seen. Do not open with "This is not just". Do not list the symptoms back.
-- doing: 2 to 3 sentences. What the body is physically doing and why, in plain nervous system language. Goal: "oh, that actually makes sense."
-- holding: 2 to 3 sentences. What the pattern may be carrying emotionally. Offer it as a possibility ("may be", "often"), never as a diagnosis or a fact about their past. If they mention thoughts of harming themselves, make this a kind sentence encouraging them to reach out to someone they trust, or to call or text 988 if they are in the US.
+- pattern: one sentence that names what ties their symptoms together. It should feel like being seen. Do not open with "This is not just". Do not list the symptoms back.
+- body: 2 sentences. What their body is doing and why, in plain words. Goal: "oh, that makes sense."
+- mind: 2 sentences. The thought, worry or feeling that may sit behind it, and the habit it makes. Offer it as a possibility ("may", "often"), never as a fact about their past.
+- spirit: 2 sentences. What this season of life may be asking them to allow, let go of or become. Use the direction's theme, but do not repeat the Alchemist question word for word. No religious claims. Offer it as a possibility. If they mention thoughts of harming themselves, make this a kind sentence encouraging them to reach out to someone they trust, or to call or text 988 if they are in the US.
 - whyDirection: 1 to 2 sentences. Why the compass points where it does for them. Do not repeat the pattern line.
+- besideNote: only when there is a secondary direction, otherwise an empty string. 2 sentences. What the second direction adds, and how the two directions work together (the gold line on the wheel joins them). Example shape: "Release is also asking for room. Once you let go of X, Nourish gets easier."
 - tryThis: a short title and exactly 3 tiny steps they can do in under two minutes. Each step is one plain sentence. Specific to their symptoms.
 - bridge: one sentence that names what a deeper look could uncover, without closing the loop. No sales language.
 
@@ -451,9 +455,11 @@ Return a valid JSON object with exactly this structure. No preamble. No markdown
   "primary": "connect or shine or nourish or release or expand",
   "secondary": "one of the same five, different from primary, or an empty string",
   "pattern": "One sentence.",
-  "doing": "2 to 3 sentences.",
-  "holding": "2 to 3 sentences.",
+  "body": "2 sentences.",
+  "mind": "2 sentences.",
+  "spirit": "2 sentences.",
   "whyDirection": "1 to 2 sentences.",
+  "besideNote": "2 sentences, or an empty string if there is no secondary.",
   "tryThis": { "title": "Short title", "steps": ["Step one.", "Step two.", "Step three."] },
   "bridge": "One sentence."
 }
@@ -464,6 +470,7 @@ HARD RULES:
 - No bullet points or lists inside any text field (tryThis.steps is the only array).
 - Do not use the framing "It's not just X, it's Y".
 - Each field has one job. Do not restate the same idea in a different field.
+- Reading level: high school student. Plain words. Short sentences.
 - Do not sound clinical. Do not fully resolve the issue. Keep curiosity.
 - Reference the specific symptoms the person shared.
 - Return ONLY the JSON object. Nothing else.`;
@@ -539,11 +546,13 @@ export default async function handler(req, res) {
     }
     if (!KEYS.includes(result.secondary) || result.secondary === result.primary) result.secondary = '';
     const steps = result.tryThis && Array.isArray(result.tryThis.steps) ? result.tryThis.steps.filter(Boolean) : [];
-    if (!result.pattern || !result.doing || !result.holding || !result.whyDirection || !steps.length) {
+    if (!result.pattern || !result.body || !result.mind || !result.spirit || !result.whyDirection || !steps.length) {
       return res.status(500).json({ error: 'The reading came back incomplete. Please try again.' });
     }
     result.tryThis = { title: result.tryThis.title || 'Try this now', steps: steps.slice(0, 3) };
     result.bridge = result.bridge || '';
+    if (!result.secondary) result.besideNote = '';
+    result.besideNote = result.besideNote || '';
 
     return res.status(200).json({ result });
 
