@@ -212,7 +212,7 @@ This is a somatic alchemy reading. It looks at three layers: the body, the mind 
 - spirit: 2 sentences. What this season of life may be asking them to allow, let go of or become. Use the direction's theme, but do not repeat the Alchemist question word for word. No religious claims. Offer it as a possibility. If they mention thoughts of harming themselves, make this a kind sentence encouraging them to reach out to someone they trust, or to call or text 988 if they are in the US.
 - whyDirection: 1 to 2 sentences. Why the compass points where it does for them. Do not repeat the pattern line.
 - besideNote: only when there is a secondary direction, otherwise an empty string. 2 sentences. What the second direction adds, and how the two directions work together (the gold line on the wheel joins them). Example shape: "Release is also asking for room. Once you let go of X, Nourish gets easier."
-- alchemizing: ONE sentence, 18 to 28 words. What their body is turning into what, said in their own terms. Name one or two of the exact symptoms or words they entered, then say what those are becoming. Start with "Your". Example shape: "Your tight shoulders and sleepless nights are your body turning years of carrying everyone into rest you can finally receive." Plain words. Not a repeat of the pattern line.
+- alchemizing: what their body is turning into what, as two short phrases. from: 2 to 7 words using the person's OWN words, the exact symptoms or feelings they entered (like "tight shoulders and sleepless nights"). to: 2 to 5 words for what it is becoming, plain and warm (like "rest you can receive"). Lowercase, no end punctuation, no verbs needed. Do not copy the pattern line.
 - tryThis: a short title and exactly 3 tiny steps they can do in under two minutes. Each step is one plain sentence. Specific to their symptoms.
 - bridge: one sentence that names what a deeper look could uncover, without closing the loop. No sales language.
 
@@ -461,7 +461,7 @@ Return a valid JSON object with exactly this structure. No preamble. No markdown
   "spirit": "2 sentences.",
   "whyDirection": "1 to 2 sentences.",
   "besideNote": "2 sentences, or an empty string if there is no secondary.",
-  "alchemizing": "One sentence, 18 to 28 words.",
+  "alchemizing": { "from": "2 to 7 words in their own words", "to": "2 to 5 words" },
   "tryThis": { "title": "Short title", "steps": ["Step one.", "Step two.", "Step three."] },
   "bridge": "One sentence."
 }
@@ -552,7 +552,10 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'The reading came back incomplete. Please try again.' });
     }
     result.tryThis = { title: result.tryThis.title || 'Try this now', steps: steps.slice(0, 3) };
-    result.alchemizing = String(result.alchemizing || '').trim().slice(0, 260);
+    const al = result.alchemizing && typeof result.alchemizing === 'object' ? result.alchemizing : {};
+    const alFrom = String(al.from || '').trim().replace(/[.!?]+$/, '').slice(0, 70);
+    const alTo = String(al.to || '').trim().replace(/[.!?]+$/, '').slice(0, 50);
+    result.alchemizing = alFrom && alTo ? { from: alFrom, to: alTo } : null;
     result.bridge = result.bridge || '';
     if (!result.secondary) result.besideNote = '';
     result.besideNote = result.besideNote || '';
