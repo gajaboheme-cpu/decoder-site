@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Your oracle card | Gaja Bohème</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IM+Fell+English:ital@0;1&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F5F1EA;--ivy:#2F4A38;--oxblood:#601010;--oxblood-dark:#4A0C0C;--ink:#6A5F58}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:#3A332F;font-family:'Jost',Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.band{background:var(--ivy);width:100%;padding:18px 20px;text-align:center}
+.band a{display:inline-block;line-height:0}
+.band img{height:52px;width:auto;max-width:80vw;display:block}
+main{width:100%;max-width:420px;padding:36px 20px 60px;text-align:center}
+img.card{display:block;width:100%;height:auto;box-shadow:0 14px 34px rgba(36,59,45,.28);border-radius:3px;margin-bottom:20px}
+.btn{display:block;width:100%;font:500 16px 'Jost',sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:2px;padding:16px 24px;min-height:50px;margin-top:12px}
+.btn-primary{background:var(--oxblood);color:var(--ivory);border:1px solid var(--oxblood)}
+.btn-primary:hover{background:var(--oxblood-dark)}
+.btn-quiet{background:transparent;color:var(--ivy);border:1px solid var(--ivy)}
+.hint{font-size:14px;color:var(--ink);margin-top:14px}
+.msg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--ink);padding:60px 0}
+</style>
+</head>
+<body>
+<header class="band"><a href="https://gajaboheme.com" aria-label="Gaja Bohème home"><img src="/gaja-logo.svg" alt="Gaja Bohème"></a></header>
+<main id="main"><p class="msg" id="msg">Drawing your card...</p></main>
+<script src="/card.js"></script>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var d = (q.get('d') || '').toLowerCase();
+  var main = document.getElementById('main');
+  if (!DIR[d]) { document.getElementById('msg').textContent = 'This card link looks incomplete. Take the Body Decoder to draw your own.'; return; }
+  var from = (q.get('f') || '').slice(0, 70), to = (q.get('t') || '').slice(0, 50);
+  var r = { primary: d, alchemizing: from && to ? { from: from, to: to } : null };
+  Promise.all([cardFontsReady(), loadPlate(d)]).then(function(v){
+    var url = buildCard(r, v[1]).toDataURL('image/png');
+    var p = DIR[d];
+    main.textContent = '';
+    var img = document.createElement('img'); img.className = 'card'; img.src = url;
+    img.alt = 'Your somatic alchemy card. ' + p.label + '. The Alchemist at Work, ' + p.theme + ': ' + p.q + (r.alchemizing ? ' Your body is alchemizing ' + from + ' into ' + to + '.' : '');
+    main.appendChild(img);
+    var save = document.createElement('button'); save.type = 'button'; save.className = 'btn btn-primary'; save.textContent = 'Save your card';
+    save.onclick = function(){ var a = document.createElement('a'); a.href = url; a.download = 'gaja-alchemy-card-' + d + '.png'; document.body.appendChild(a); a.click(); document.body.removeChild(a); };
+    main.appendChild(save);
+    var more = document.createElement('a'); more.className = 'btn btn-quiet'; more.href = '/'; more.textContent = 'Take the Body Decoder'; main.appendChild(more);
+  }).catch(function(){ document.getElementById('msg').textContent = 'The card could not be drawn. Please try again.'; });
+})();
+</script>
+</body>
+</html>
