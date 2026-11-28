@@ -462,7 +462,7 @@ function renderResults(name, r, symptoms){
   $('a-k').textContent = 'The Alchemist at Work · ' + p.card + ' · ' + p.el;
   $('a-theme').textContent = p.theme;
   $('a-q').textContent = p.q;
-  $('a-turn').textContent = r.alchemizing || '';
+  $('a-turn').textContent = r.alchemizing ? 'Your body is alchemizing ' + r.alchemizing.from + ' into ' + r.alchemizing.to + '.' : '';
 
   $('r-pattern').textContent = r.pattern;
   $('r-body').textContent = r.body;
@@ -540,27 +540,20 @@ function buildCard(r, plate){
   ctx.fillStyle = '#D9C7A1'; ctx.font = "italic 50px 'Cormorant Garamond', Georgia, serif";
   var qy = wrapText(ctx, '“' + p.q + '”', W / 2, 950, 800, 58);
 
-  var msg = r.alchemizing || '';
-  if (msg){
+  var al = r.alchemizing;
+  if (al && al.from && al.to){
     var ly = Math.max(qy + 14, 1030);
     ctx.strokeStyle = 'rgba(187,158,81,.7)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(W/2 - 90, ly); ctx.lineTo(W/2 - 12, ly); ctx.moveTo(W/2 + 12, ly); ctx.lineTo(W/2 + 90, ly); ctx.stroke();
     ctx.fillStyle = '#BB9E51'; ctx.beginPath(); ctx.arc(W/2, ly, 5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#BB9E51'; ctx.font = "500 22px 'Jost', Arial, sans-serif";
-    spaced(ctx, 'WHAT YOUR BODY IS ALCHEMIZING', W / 2, ly + 52, 5);
-    var sizes = [44, 40, 36, 33], k, endY = 0, startY = ly + 112;
-    for (k = 0; k < sizes.length; k++){
-      ctx.font = "italic " + sizes[k] + "px 'Cormorant Garamond', Georgia, serif";
-      var words = msg.split(' '), line = '', n = 1, i;
-      for (i = 0; i < words.length; i++){
-        var t = line ? line + ' ' + words[i] : words[i];
-        if (ctx.measureText(t).width > 800 && line){ n++; line = words[i]; } else { line = t; }
-      }
-      endY = startY + n * Math.round(sizes[k] * 1.25);
-      if (endY <= 1320) break;
-    }
-    ctx.fillStyle = '#F5F1EA';
-    wrapText(ctx, msg, W / 2, startY, 800, Math.round(sizes[Math.min(k, sizes.length - 1)] * 1.25));
+    spaced(ctx, 'WHAT YOUR BODY IS ALCHEMIZING', W / 2, ly + 50, 5);
+    ctx.fillStyle = 'rgba(245,241,234,.9)'; ctx.font = "italic 42px 'Cormorant Garamond', Georgia, serif";
+    var y1 = wrapText(ctx, al.from, W / 2, ly + 112, 800, 50);
+    ctx.fillStyle = '#BB9E51'; ctx.font = "500 24px 'Jost', Arial, sans-serif";
+    spaced(ctx, 'INTO', W / 2, y1 + 22, 8);
+    ctx.fillStyle = '#F5F1EA'; ctx.font = "italic 54px 'Cormorant Garamond', Georgia, serif";
+    wrapText(ctx, al.to, W / 2, y1 + 92, 800, 62);
   }
 
   ctx.fillStyle = 'rgba(217,199,161,.75)'; ctx.font = "500 21px 'Jost', Arial, sans-serif";
@@ -575,7 +568,7 @@ function showCard(name, r){
     var url = cv.toDataURL('image/png');
     var img = $('card-img');
     img.src = url;
-    img.alt = 'Your somatic alchemy card. ' + p.label + '. The Alchemist at Work, ' + p.theme + ': ' + p.q + (r.alchemizing ? ' ' + r.alchemizing : '');
+    img.alt = 'Your somatic alchemy card. ' + p.label + '. The Alchemist at Work, ' + p.theme + ': ' + p.q + (r.alchemizing ? ' Your body is alchemizing ' + r.alchemizing.from + ' into ' + r.alchemizing.to + '.' : '');
     $('card-save').onclick = function(){
       var a = document.createElement('a');
       a.href = url; a.download = 'gaja-alchemy-card-' + r.primary + '.png';
