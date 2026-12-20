@@ -214,7 +214,7 @@ KEEP IT PLAIN, NOT POETIC. Write like you're explaining it to a friend over coff
 - spirit: 2 sentences. What this season of life may be asking them to allow, let go of or become. Use the direction's theme, but do not repeat the Alchemist question word for word. No religious claims. Offer it as a possibility. If they mention thoughts of harming themselves, make this a kind sentence encouraging them to reach out to someone they trust, or to call or text 988 if they are in the US.
 - whyDirection: 1 to 2 sentences. Why the compass points where it does for them. Do not repeat the pattern line.
 - besideNote: only when there is a secondary direction, otherwise an empty string. 2 sentences. What the second direction adds, and how the two directions work together (the gold line on the wheel joins them). Example shape: "Release is also asking for room. Once you let go of X, Nourish gets easier."
-- alchemizing: what their body is turning into what, as two short phrases. from: 2 to 7 words using the person's OWN words, the exact symptoms or feelings they entered (like "tight shoulders and sleepless nights"). to: 2 to 5 words for what it is becoming, plain and warm (like "rest you can receive"). Lowercase, no end punctuation, no verbs needed. Do not copy the pattern line.
+- alchemizing: what their body is turning into what, as two short phrases. from: 2 to 6 words using the person's OWN words. Pick only the 2 or 3 most important things they entered (like "tight shoulders and sleepless nights"). Never list everything, never more than 6 words. to: 2 to 5 words for what it is becoming, plain and warm (like "rest you can receive"). Lowercase, no end punctuation, no verbs needed. Do not copy the pattern line.
 - tryThis: a short title and exactly 3 tiny steps they can do in under two minutes. Each step is one plain sentence. Specific to their symptoms.
 - bridge: one sentence that names what a deeper look could uncover, without closing the loop. No sales language.
 
@@ -556,8 +556,9 @@ export default async function handler(req, res) {
     }
     result.tryThis = { title: result.tryThis.title || 'Try this now', steps: steps.slice(0, 3) };
     const al = result.alchemizing && typeof result.alchemizing === 'object' ? result.alchemizing : {};
-    const alFrom = String(al.from || '').trim().replace(/[.!?]+$/, '').slice(0, 70);
-    const alTo = String(al.to || '').trim().replace(/[.!?]+$/, '').slice(0, 50);
+    const cut = (t, n) => { t = String(t || '').trim().replace(/[.!?]+$/, ''); if (t.length <= n) return t; t = t.slice(0, n); return t.slice(0, t.lastIndexOf(' ') > 20 ? t.lastIndexOf(' ') : n).replace(/[,;:]+$/, ''); };
+    const alFrom = cut(al.from, 60);
+    const alTo = cut(al.to, 50);
     result.alchemizing = alFrom && alTo ? { from: alFrom, to: alTo } : null;
     result.bridge = result.bridge || '';
     if (!result.secondary) result.besideNote = '';
