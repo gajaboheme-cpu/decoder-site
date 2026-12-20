@@ -101,6 +101,9 @@ textarea::placeholder,input::placeholder{color:#8d8179}
 .next{margin-top:34px;text-align:center}
 .next .bridge{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.35;margin-bottom:20px}
 .next .btn-primary{max-width:360px}
+.med{margin-top:26px;text-align:center}.med h2{font-family:'Cormorant Garamond',serif;font-size:26px;margin:2px 0 6px}.med .sub,.promo .sub{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-weight:500;margin-bottom:4px}.med .med-note{font-size:16px;color:var(--ink-soft);margin:0 0 14px}.med iframe{display:block;width:100%;border:0;border-radius:12px}
+.promo{margin-top:26px;padding:22px 20px;border:1px solid var(--gold);background:rgba(255,255,255,.35);text-align:center}.promo h2{font-family:'Cormorant Garamond',serif;font-size:26px;margin:2px 0 8px}.promo>p{margin:0 0 14px;font-size:17px;line-height:1.5}.promo{margin-bottom:18px}
+.site{font-size:16px;color:var(--ink-soft);margin-top:12px}.site a{color:var(--oxblood);text-decoration:underline;text-underline-offset:3px}
 .noprintflow{}.flow{font-size:16px;color:var(--ink-soft);margin-top:16px}.flow a{color:var(--oxblood);text-decoration:underline;text-underline-offset:3px}
 .after{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:18px;align-items:center}
 .foot{margin-top:46px;text-align:center;font-size:13px;color:var(--ink-soft)}
@@ -113,7 +116,8 @@ textarea::placeholder,input::placeholder{color:#8d8179}
   @page{margin:12mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;background-image:none;font-size:10.8pt;line-height:1.5}
-  .band,.screen:not(#screen-3),.after,.flow,.btn-primary,.next .btn,.noprint{display:none!important}
+  .band,.screen:not(#screen-3),.after,.flow,.site,.med,.promo .btn,.promo h2,.promo p:not(.print-cta),.btn-primary,.next .btn,.noprint{display:none!important}
+  .promo{border:0!important;padding:0!important;margin:0!important;background:none!important}
   #screen-3{display:block!important;animation:none}
   .wrap{padding:0;max-width:none}
   .print-only{display:block;margin-bottom:16px;font-size:11pt;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:10px}
@@ -226,14 +230,29 @@ textarea::placeholder,input::placeholder{color:#8d8179}
       <ol id="t-steps"></ol>
     </div>
 
+    <div class="med noprint">
+      <p class="sub">Take 10 minutes</p>
+      <h2>A guided meditation for this</h2>
+      <p class="med-note">Press play whenever you're ready. Headphones help.</p>
+      <iframe data-testid="embed-iframe" title="Guided meditation by Gaja Bohème" src="https://open.spotify.com/embed/episode/4XPQZLwYHuWeAA034i8tR8?utm_source=generator&amp;si=8f0fc2f104214fc1" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
     <p class="snap">This reading is a snapshot, not an identity. You never finish the compass. You get better at reading it.</p>
 
     <div class="next">
       <p class="bridge" id="r-bridge"></p>
+      <div class="promo">
+        <p class="sub">Go deeper on your own</p>
+        <h2>Decoded: The Somatic Alchemy Manual</h2>
+        <p>Your reading showed you one pattern. Decoded maps the whole body, part by part, so you can see what each area may be telling you.</p>
+        <a class="btn btn-quiet" href="https://gajaboheme.com/decoded" target="_blank" rel="noopener">See Decoded</a>
+        <p class="print-cta">Decoded: gajaboheme.com/decoded</p>
+      </div>
       <a class="btn btn-primary" id="cta" href="https://gajaboheme.com/experiences" target="_blank" rel="noopener">Book a session with Laura</a>
       <p class="print-cta">Book a session with Laura: gajaboheme.com/experiences</p>
       <p class="flow">Want to start at home first? <a href="https://gajaboheme.com/body-flow" target="_blank" rel="noopener">Try the Body Flow course</a>.</p>
       <p class="print-cta">Or start at home with the Body Flow course: gajaboheme.com/body-flow</p>
+      <p class="site">Or explore everything at <a href="https://gajaboheme.com" target="_blank" rel="noopener">gajaboheme.com</a>.</p>
       <div class="after noprint">
         <button class="btn btn-quiet" onclick="window.print()">Save as PDF</button>
         <button class="link" onclick="startOver()">Start over</button>
