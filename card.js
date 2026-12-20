@@ -28,6 +28,15 @@ function wrapText(ctx, text, cx, y, maxW, lh){
   lines.forEach(function(l, k){ ctx.fillText(l, cx, y + k * lh); });
   return y + lines.length * lh;
 }
+function wrapLines(ctx, text, maxW){
+  var words = text.split(' '), line = '', lines = [], i;
+  for (i = 0; i < words.length; i++){
+    var t = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(t).width > maxW && line){ lines.push(line); line = words[i]; } else { line = t; }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
 function loadPlate(key){
   return new Promise(function(res){
     var im = new Image(); var done = false;
@@ -44,38 +53,59 @@ function buildCard(r, plate){
   var g = ctx.createRadialGradient(W/2, H*0.3, 80, W/2, H*0.4, H*0.85);
   g.addColorStop(0, '#36533F'); g.addColorStop(.55, '#2F4A38'); g.addColorStop(1, '#243B2D');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(187,158,81,.55)'; ctx.lineWidth = 2; ctx.strokeRect(34, 34, W - 68, H - 68);
-  ctx.strokeStyle = 'rgba(187,158,81,.3)'; ctx.lineWidth = 1.5; ctx.strokeRect(48, 48, W - 96, H - 96);
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
 
   ctx.fillStyle = '#BB9E51'; ctx.font = "500 26px 'Jost', Arial, sans-serif";
   spaced(ctx, (p.el + ' · ' + p.card).toUpperCase(), W / 2, 110, 7);
 
-  if (plate){ ctx.drawImage(plate, W/2 - 310, 118, 620, 620); }
+  var q = '“' + p.q + '”', al = r.alchemizing, hasAl = !!(al && al.from && al.to);
+  var QLH = 58, TLH = 62, MAXW = 820, LIMIT = H - 140;
+  var fromSizes = [42, 38, 34, 30], fSize = fromSizes[0], fLines = [], toLines = [], qLines = [], plateS = 620, last;
+  ctx.font = "italic 50px 'Cormorant Garamond', Georgia, serif"; qLines = wrapLines(ctx, q, MAXW);
+  if (hasAl){
+    ctx.font = "italic 54px 'Cormorant Garamond', Georgia, serif"; toLines = wrapLines(ctx, al.to, MAXW);
+    for (var fi = 0; fi < fromSizes.length; fi++){
+      fSize = fromSizes[fi]; ctx.font = 'italic ' + fSize + "px 'Cormorant Garamond', Georgia, serif";
+      fLines = wrapLines(ctx, al.from, MAXW); if (fLines.length <= 2) break;
+    }
+  }
+  var fLH = Math.round(fSize * 1.2);
+  function lastBaseline(ps){
+    var qStart = 118 + ps + 212, qy = qStart + qLines.length * QLH;
+    if (!hasAl) return qy;
+    var ly = Math.max(qy + 14, qStart + 80), y1 = ly + 112 + fLines.length * fLH;
+    return y1 + 92 + (toLines.length - 1) * TLH;
+  }
+  for (plateS = 620; plateS > 340; plateS -= 10){ if (lastBaseline(plateS) <= LIMIT) break; }
+  var top = 118, pb = top + plateS;
+
+  if (plate){ ctx.drawImage(plate, W/2 - plateS/2, top, plateS, plateS); }
 
   ctx.fillStyle = '#F5F1EA'; ctx.font = "120px 'IM Fell English', Georgia, serif";
-  ctx.fillText(p.label, W / 2, 828);
+  ctx.fillText(p.label, W / 2, pb + 90);
 
   ctx.fillStyle = '#BB9E51'; ctx.font = "500 23px 'Jost', Arial, sans-serif";
-  spaced(ctx, ('The Alchemist at Work · ' + p.theme).toUpperCase(), W / 2, 884, 5);
+  spaced(ctx, ('The Alchemist at Work · ' + p.theme).toUpperCase(), W / 2, pb + 146, 5);
 
   ctx.fillStyle = '#D9C7A1'; ctx.font = "italic 50px 'Cormorant Garamond', Georgia, serif";
-  var qy = wrapText(ctx, '“' + p.q + '”', W / 2, 950, 800, 58);
+  var qStart = pb + 212;
+  qLines.forEach(function(l, k){ ctx.fillText(l, W / 2, qStart + k * QLH); });
+  var qy = qStart + qLines.length * QLH;
 
-  var al = r.alchemizing;
-  if (al && al.from && al.to){
-    var ly = Math.max(qy + 14, 1030);
+  if (hasAl){
+    var ly = Math.max(qy + 14, qStart + 80);
     ctx.strokeStyle = 'rgba(187,158,81,.7)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(W/2 - 90, ly); ctx.lineTo(W/2 - 12, ly); ctx.moveTo(W/2 + 12, ly); ctx.lineTo(W/2 + 90, ly); ctx.stroke();
     ctx.fillStyle = '#BB9E51'; ctx.beginPath(); ctx.arc(W/2, ly, 5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#BB9E51'; ctx.font = "500 22px 'Jost', Arial, sans-serif";
     spaced(ctx, 'WHAT YOUR BODY IS ALCHEMIZING', W / 2, ly + 50, 5);
-    ctx.fillStyle = 'rgba(245,241,234,.9)'; ctx.font = "italic 42px 'Cormorant Garamond', Georgia, serif";
-    var y1 = wrapText(ctx, al.from, W / 2, ly + 112, 800, 50);
+    ctx.fillStyle = 'rgba(245,241,234,.9)'; ctx.font = 'italic ' + fSize + "px 'Cormorant Garamond', Georgia, serif";
+    fLines.forEach(function(l, k){ ctx.fillText(l, W / 2, ly + 112 + k * fLH); });
+    var y1 = ly + 112 + fLines.length * fLH;
     ctx.fillStyle = '#BB9E51'; ctx.font = "500 24px 'Jost', Arial, sans-serif";
     spaced(ctx, 'INTO', W / 2, y1 + 22, 8);
     ctx.fillStyle = '#F5F1EA'; ctx.font = "italic 54px 'Cormorant Garamond', Georgia, serif";
-    wrapText(ctx, al.to, W / 2, y1 + 92, 800, 62);
+    toLines.forEach(function(l, k){ ctx.fillText(l, W / 2, y1 + 92 + k * TLH); });
   }
 
   ctx.fillStyle = 'rgba(217,199,161,.75)'; ctx.font = "500 21px 'Jost', Arial, sans-serif";
